@@ -115,6 +115,7 @@ An entry is dropped if it cannot be verified. Fewer correct phrases beat more do
 - Use the right **speaker and listener forms**. Many languages change with who is speaking and to whom (Hindi करता or करती, Arabic, Hebrew, Thai, Vietnamese). Assume a man saying it to a woman until the owner confirms.
 - Use the warm informal "you", not the formal one.
 - Ask friends to check their own languages, especially the Indian ones. Web lists disagree and an AI check is not proof.
+- Expect the most trouble with Santali, Manipuri, Konkani, Dogri, Sindhi, Bodo and Tulu. A first search found informal lists that disagree, often without the native script, and nothing for Bodo or Tulu. Find a speaker or drop the entry.
 - Unverified entries are left out of the production build.
 
 ### 3.3 No empty boxes
