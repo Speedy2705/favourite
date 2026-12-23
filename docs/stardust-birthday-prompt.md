@@ -2,6 +2,16 @@
 
 This is the plan for a new `#stardust` page, written so it can be handed to Claude Code phase by phase.
 
+| Document | What is in it |
+|---|---|
+| This plan | The idea, every feature, the order of work |
+| [Technical spec](stardust/spec.md) | Scenes, data, rendering, input, sound |
+| [Every line on screen](stardust/copy.md) | Draft text to rewrite, and what only I can write |
+| [Phrase draft](stardust/phrases-draft.md) | 90 phrases, all still unverified |
+| [Phase prompts](stardust/prompts/) | One detailed prompt for each phase, ready to paste |
+
+Project skills in `.claude/skills/`: `stardust-phase`, `stardust-verify`, `stardust-phrases`. Tools are set up with `bash scripts/stardust/setup.sh`.
+
 **Status: planning only. Write no code until the owner says so.**
 
 ### Decided
@@ -215,7 +225,7 @@ Restraint keeps it beautiful: one surprise on screen at a time, and scenes 1 to 
 
 ## 3. Languages, fonts and translations
 
-### 3.1 Target: about 95 entries
+### 3.1 Target: about 90 entries
 
 - **India:** Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi, Assamese, Maithili, Santali, Kashmiri, Nepali, Sindhi, Konkani, Dogri, Manipuri (Meitei), Bodo, Sanskrit, Bhojpuri, Rajasthani, Haryanvi, Chhattisgarhi, Tulu, Awadhi
 - **Europe:** English, Spanish, French, Portuguese, Italian, German, Dutch, Swedish, Norwegian, Danish, Finnish, Icelandic, Irish, Welsh, Russian, Ukrainian, Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Serbian, Croatian, Greek, Latin, Esperanto
@@ -223,7 +233,7 @@ Restraint keeps it beautiful: one surprise on screen at a time, and scenes 1 to 
 - **East and Southeast Asia:** Mandarin, Cantonese, Japanese, Korean, Vietnamese, Thai, Lao, Khmer, Burmese, Indonesian, Malay, Filipino, Tibetan
 - **South Asia outside India, Africa, Pacific, Americas:** Sinhala, Dhivehi, Swahili, Amharic, Hausa, Yoruba, Igbo, Zulu, Afrikaans, Somali, Hawaiian, Māori, Samoan, Quechua
 
-An entry is dropped if it cannot be verified. Fewer correct phrases beat more doubtful ones.
+An entry is dropped if it cannot be verified. Fewer correct phrases beat more doubtful ones. The [draft](stardust/phrases-draft.md) has 90, without Kashmiri and Dogri, which could not be written with any confidence.
 
 ### 3.2 Checking translations
 
@@ -237,9 +247,13 @@ An entry is dropped if it cannot be verified. Fewer correct phrases beat more do
 
 ### 3.3 No empty boxes
 
-- Bundle Noto fonts (open licence), **subset to only the characters used**, including the language names. This keeps large Chinese, Japanese and Korean fonts tiny.
-- Wait for the fonts to load, then draw the phrase atlas with the browser's own text shaping, so Hindi joins and Arabic right-to-left stay correct.
-- A script checks that every character of every phrase exists in its assigned font, and the build fails otherwise.
+Tested with the 90 drafted phrases: all render identically to the full fonts, using 29 subset fonts of about 163 KB in total.
+
+- Bundle Noto fonts (open licence), **subset to only the characters used**, including the language names.
+- Start from **complete font files**. Split web-font packages broke accent positioning in Yoruba and Dhivehi.
+- Include each character's **Unicode NFD parts**. Without them Kannada and Tulu overlapped, although no glyph was missing.
+- Wait for the fonts to load, then draw the phrase atlas with the browser's own text shaping.
+- Two build checks: every character has a glyph, and every phrase looks the same as with the full font.
 - Review a contact sheet of all phrases by eye.
 
 ---
@@ -271,7 +285,7 @@ A script turns the supplied photo into ready assets, offline, so her browser run
 1. Crop and colour-correct.
 2. Cut out the background (MediaPipe segmentation).
 3. Find face landmarks and build the importance map (MediaPipe Face Landmarker).
-4. Make a depth map (Depth Anything V2 Small, or MiDaS as fallback, both from GitHub releases).
+4. Make a depth map from the face landmarks' own depth, rounded off around hair and shoulders with the cutout. No separate depth model is needed.
 5. Smooth the depth edges, compress to WebP, and render a still poster.
 
 **Photo to ask for:** one front-facing close-up, head and shoulders, face at least 800 px wide, soft even light, eyes clearly visible, little glare on any glasses, plain background preferred, smiling. Send the original file, not a WhatsApp forward.
@@ -290,7 +304,7 @@ The microphone works only on `localhost` or HTTPS. A plain `http://` address on 
 |---|---|
 | Main page | No Three.js in its bundle |
 | Page download (code, fonts, images) | Under 1 MB, not counting the voice note |
-| Phrases on screen | About 5,000 to 8,000 on phones, 14,000 to 20,000 on computers |
+| Phrases on screen | About 1,500 to 3,000 on phones, 4,000 to 8,000 on laptops. Many more would merge into a solid photo |
 | Frame rate | 60 on a laptop, at least 45 on a mid-range phone |
 | Slow device | Drop background phrases first, then pixel ratio. The face keeps its detail |
 
@@ -312,11 +326,12 @@ iPhone notes: audio and microphone need a tap first. Turn echo cancellation off 
 
 ### Phase 0: Set up
 
-1. Make the repository private, or accept that it can be seen (section 6).
-2. Confirm the current site builds and runs on localhost.
-3. Find out whether her phone is Android or iPhone.
+Mostly done: the site builds and lints, Three.js and the tools are installed, and both face models run.
 
-**Done when:** the site runs locally and the phone is known.
+1. Make the repository private, or accept that it can be seen (section 6).
+2. Find out whether her phone is Android or iPhone.
+
+**Done when:** the phone is known. [Full prompt](stardust/prompts/phase-0-setup.md)
 
 ### Phase 1: Prove the likeness
 
@@ -330,6 +345,8 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 
 **Done when:** on a phone-sized screen, the owner recognises her at a glance. If not, change the recipe before building anything else.
 
+[Full prompt](stardust/prompts/phase-1-likeness.md)
+
 ### Phase 2: Words
 
 1. Collect and verify phrases.
@@ -337,6 +354,8 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 3. Add the coverage check and contact sheet.
 
 **Done when:** every shipped phrase is verified and renders correctly.
+
+[Full prompt](stardust/prompts/phase-2-words.md)
 
 ### Phase 3: The living portrait
 
@@ -348,6 +367,8 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 6. Add the still version.
 
 **Done when:** this page alone would already be a good gift. This is the safe point to deploy.
+
+[Full prompt](stardust/prompts/phase-3-portrait.md)
 
 ### Phase 4: The story
 
@@ -363,11 +384,15 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 
 **Done when:** it plays through on a phone with the mic, without the mic, and with reduced motion.
 
+[Full prompt](stardust/prompts/phase-4-story.md)
+
 ### Phase 5: Sparkle
 
 Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, phone tilt, then stretch items. Add them one at a time and keep only what makes it feel better.
 
 **Done when:** nothing added here hurts speed or clarity.
+
+[Full prompt](stardust/prompts/phase-5-sparkle.md)
 
 ### Phase 6: Make it unbreakable
 
@@ -380,7 +405,11 @@ Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, 
 
 **Done when:** a full run on a real phone has no rough edges.
 
+[Full prompt](stardust/prompts/phase-6-unbreakable.md)
+
 ### Phase 7: The day
+
+[Full prompt](stardust/prompts/phase-7-the-day.md)
 
 There are about four months, so these are comfortable targets.
 
@@ -431,4 +460,4 @@ If time runs short, cut in this order: stretch items, phone tilt, sound, hidden 
 - [Omniglot: "I love you" in many languages](https://omniglot.com/language/phrases/iloveyou.htm): first source for phrases
 - [lixwish](https://awesome.ecosyste.ms/projects/github.com%2Felixpo%2Flixwish): an existing blow-the-candles page
 
-Tools for the work: Three.js, Framer Motion (already in the project), MediaPipe and a depth model (offline only), `fonttools` for subsetting, and Playwright for screenshots. No paid service or connector is needed.
+Tools for the work: Three.js (installed, about 132 KB gzipped), Framer Motion (already in the project), MediaPipe (offline only), `fonttools` for subsetting, and Playwright for screenshots. No paid service or connector is needed.
