@@ -1,14 +1,14 @@
 # Every line on screen
 
-These are drafts to rewrite in your own voice. Fill the last column, or leave it blank to keep the draft.
+These are drafts to rewrite in your own voice. Fill the last column, or leave it blank to keep the draft. Hinglish and Devanagari both work. Keep a line under about 56 characters. Formatting rules are in [design.md](design.md).
 
 | Key | Scene | Draft | Yours |
 |---|---|---|---|
 | countdown.title | countdown | Shh… not yet. | |
 | countdown.peek | countdown | No peeking! | |
 | countdown.bet | countdown | You won the stay-up-all-night bet. Not this one. | |
-| countdown.hint1 | countdown | …zzz… hold on tight… zzz… (bike ride) | |
-| countdown.hint2 | countdown | …zzz… so much colour… (Holi) | |
+| countdown.hint1 | countdown | …zzz… hold on tight… | |
+| countdown.hint2 | countdown | …zzz… so much colour… | |
 | countdown.hint3 | countdown | …zzz… dinner? you decide… | |
 | countdown.hint4 | countdown | …zzz… one photo, please… | |
 | cities.first | cities | On 23 April 2005, a new star appeared over Gorakhpur. | |

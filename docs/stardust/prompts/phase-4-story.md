@@ -4,7 +4,7 @@
 > Do Phase 4 of the stardust page. Follow `docs/stardust/prompts/phase-4-story.md`. Show me each scene as you finish it.
 
 ## Read first
-Spec sections 2, 6, 7, 8 and 9, plan section 1 and 2.3, and `docs/stardust/copy.md`.
+Spec sections 2, 6, 7, 8 and 9, all of `docs/stardust/design.md`, plan section 1 and 2.3, and `docs/stardust/copy.md`.
 
 ## Goal
 The full journey, start to finish.

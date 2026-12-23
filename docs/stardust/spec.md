@@ -43,17 +43,7 @@ One state machine. Names: `countdown`, `cities`, `words`, `wish`, `reveal`, `pla
 - The portrait fits within 85% of the height and 94% of the width.
 - One line of text at a time, in the lower third, announced through an `aria-live` region.
 
-| Token | Value |
-|---|---|
-| night | `#05061a` |
-| indigo | `#0d1030` |
-| gold (her star) | `#e5c77e` |
-| candle | `#ffb35c` |
-| blush | `#f3bfc5` |
-| cream (text) | `#fff4e6` |
-| dawn | `#2b2a5e` → `#d9809a` → `#ffd3a1` |
-
-- Interface font: Fredoka, self-hosted, under the family name `StardustFredoka`. Personal lines: the captured handwriting.
+Fonts, type scale, colours, formatting and per-scene layout are in [design.md](design.md).
 
 ## 4. Data
 
@@ -67,7 +57,7 @@ A missing optional value hides its feature. It never shows a placeholder.
 
 ```json
 { "id": "hi", "language": "Hindi", "text": "मैं तुमसे प्यार करता हूँ", "roman": "main tumse pyaar karta hoon",
-  "where": "India", "font": "noto-sans-devanagari", "dir": "ltr",
+  "where": "India", "lang": "hi", "font": "noto-sans-devanagari", "dir": "ltr",
   "status": "verified", "sources": ["…", "…"], "checkedBy": "…" }
 ```
 

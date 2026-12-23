@@ -4,7 +4,7 @@
 > Do Phase 2 of the stardust page. Follow `docs/stardust/prompts/phase-2-words.md` and the `stardust-phrases` skill.
 
 ## Read first
-`docs/stardust/phrases-draft.md`, spec sections 4.2 and 5.1.
+`docs/stardust/phrases-draft.md`, spec sections 4.2 and 5.1, design section 2.
 
 ## Goal
 Correct phrases that render correctly on any device.
@@ -17,12 +17,13 @@ Correct phrases that render correctly on any device.
    - Sources are the complete `.ttf` files in `scripts/stardust/node_modules/@expo-google-fonts/`. **Do not use split web-font packages**: accents then fail to position (seen with Yoruba and Dhivehi).
    - Subset each font to the characters of its phrases and language names **plus their Unicode NFD parts**. Without the parts, Kannada and Tulu vowel signs overlap even though no glyph is missing.
    - Keep all layout features. Write `woff2` into `public/stardust/fonts/` with the OFL licence.
-   - Do the same for Fredoka (`@expo-google-fonts/fredoka`), with the characters used by `content.ts`.
+   - Subset Baloo 2 (500 and 600) and Kalam (400) to the **whole Latin and Devanagari ranges** and punctuation, so later edits never show boxes.
+   - Give every phrase a `lang` code.
 5. Write `scripts/stardust/check-fonts.py` (every character has a glyph) and `check-render.cjs` (draw each phrase with the full font and the subset in Chromium, compare the pixels, fail above 20 differing pixels). Run both at the weight the atlas uses.
 6. Render a contact sheet and show it to me.
 
 ## Known from a trial run
-90 phrases, 29 fonts, about 163 KB of subsets at Regular weight, and no pixel differences.
+90 phrases, 29 fonts, about 163 KB of subsets at Regular weight, and no pixel differences. SemiBold exists for all of them but has not been tested. Baloo 2 is about 87 KB per weight.
 
 ## Watch out for
 - A contact sheet cannot prove spelling, and a glyph check cannot prove shaping. Run all the checks.

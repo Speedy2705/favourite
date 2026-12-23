@@ -4,7 +4,7 @@
 > Do Phase 1 of the stardust page. Follow `docs/stardust/prompts/phase-1-likeness.md`. Stop and show me stills before building anything else.
 
 ## Read first
-Spec sections 3, 4.3 and 5.
+Spec sections 3, 4.3 and 5, and design sections 1 and 5.
 
 ## Goal
 Find out whether a face made of phrases still looks like her. Everything else depends on this.

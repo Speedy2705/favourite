@@ -6,6 +6,7 @@ This is the plan for a new `#stardust` page, written so it can be handed to Clau
 |---|---|
 | This plan | The idea, every feature, the order of work |
 | [Technical spec](stardust/spec.md) | Scenes, data, rendering, input, sound |
+| [Design](stardust/design.md) | Fonts, type scale, colour, formatting, layout, inspiration |
 | [Every line on screen](stardust/copy.md) | Draft text to rewrite, and what only I can write |
 | [Phrase draft](stardust/phrases-draft.md) | 90 phrases, all still unverified |
 | [Phase prompts](stardust/prompts/) | One detailed prompt for each phase, ready to paste |
@@ -57,7 +58,7 @@ The line that ties it together: she makes a wish, and the next thing she sees is
 
 ### Look and feel
 
-A different world from the current scrapbook page: deep indigo night, soft glows, rounded friendly type, slow breathing motion, and dawn colours at the end. The existing gold (`#e5c77e`) is the one thread back to the main site. One thing happens on screen at a time, with very little text.
+A different world from the current scrapbook page: a clearly indigo night, marigold candlelight, rani pink for the ribbon, rounded Baloo 2 type, slow breathing motion, and dawn colours at the end. The existing gold (`#e5c77e`) is the one thread back to the main site. One thing happens on screen at a time, with very little text. Details are in [the design document](stardust/design.md).
 
 ### Her journey
 

@@ -3,7 +3,8 @@
   "private": true,
   "description": "Font sources for subsetting. Install only when rebuilding the fonts.",
   "devDependencies": {
-    "@expo-google-fonts/fredoka": "^0.4.1",
+    "@expo-google-fonts/baloo-2": "^0.4.2",
+    "@expo-google-fonts/kalam": "^0.4.1",
     "@expo-google-fonts/noto-naskh-arabic": "^0.4.5",
     "@expo-google-fonts/noto-nastaliq-urdu": "^0.4.2",
     "@expo-google-fonts/noto-sans": "^0.4.2",

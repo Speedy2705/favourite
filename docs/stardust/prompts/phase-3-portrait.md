@@ -4,7 +4,7 @@
 > Do Phase 3 of the stardust page. Follow `docs/stardust/prompts/phase-3-portrait.md`.
 
 ## Read first
-The whole spec, and plan sections 2.1 and 2.3 (scenes 4 and 5).
+The whole spec and design, and plan sections 2.1 and 2.3 (scenes 4 and 5).
 
 ## Goal
 A portrait that would already be a good present on its own.
@@ -14,7 +14,7 @@ A portrait that would already be a good present on its own.
 2. `engine/`: renderer and its disposal, atlas, row-packed portrait shape, shader with morph, depth, per-pixel colour and pointer trail.
 3. Fly-in from a starfield, eyes last.
 4. Tilt, scatter and return, gentle breathing.
-5. Resting pointer or tap lifts a phrase, with a card: language, how to say it, where.
+5. Resting pointer or tap lifts a phrase, with the phrase card from design section 6.
 6. Face-region notes. Hide any region whose note is empty.
 7. "They always come back. So will I." after the third big scatter, once.
 8. Particle tiers and the automatic step-down.
