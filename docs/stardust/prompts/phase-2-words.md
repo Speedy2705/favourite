@@ -10,7 +10,7 @@
 Correct phrases that render correctly on any device.
 
 ## Steps
-1. Take the 90 drafted phrases. Find two independent sources for each, starting with the Indian languages. Record the sources.
+1. Take the 90 drafted phrases. Find two independent sources for each, starting with the Indian languages. Record the sources. Many reference sites are blocked from a cloud session, so expect to rely on web search and on people.
 2. Make me a short list, grouped by friend or family member who could check them, ready to send.
 3. Put verified rows in `src/stardust/data/phrases.json`. Leave the rest out.
 4. Write `scripts/stardust/build-fonts.py`:

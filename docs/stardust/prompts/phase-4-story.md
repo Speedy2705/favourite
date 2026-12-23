@@ -12,7 +12,7 @@ The full journey, start to finish.
 ## Steps, in this order
 1. Scene state machine, skip, replay, saved progress. Put all words in `content.ts`.
 2. Handwriting capture and playback. Ask me to write my lines as soon as it works.
-3. Her star (particle 0), with its own path through every shape.
+3. Her star, its own mesh drawn on top, with a path through every shape.
 4. `cities`: one star over Gorakhpur and its line, then Prayagraj, the meeting point, the plane, the postmark. Draw the map points from real coordinates, with no map behind them.
 5. `words`: first phrase alone for 3 s (Bhojpuri if verified, otherwise Hindi), then an accelerating rain, then the gift box with its tag and ribbon pull.
 6. `wish`: burst into a cake with 22 candles, "close your eyes", blow detection, tap fallback.

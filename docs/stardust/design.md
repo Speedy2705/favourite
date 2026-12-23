@@ -75,7 +75,7 @@ Dawn, at the end only: `#2e2a6b` → `#e0527f` → `#ffd3a1`. Text over the brig
 
 ## 6. Layout
 
-The picture takes the top two thirds. Words sit in the lower third, always in the same seat, centred, over a soft dark fade when particles are behind them. Corners hold the only controls: Back top left, Sound top right, Skip bottom right. Her own actions are done on objects (the star, the ribbon, the candles), not on buttons.
+The picture takes the top two thirds while a line is showing. Words sit in the lower third, always in the same seat, centred, over a soft dark fade when particles are behind them. Corners hold the only controls: Back top left, Sound top right, Skip bottom right. Her own actions are done on objects (the star, the ribbon, the candles), not on buttons.
 
 ```
  cities               play                     sky

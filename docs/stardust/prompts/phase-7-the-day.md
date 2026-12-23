@@ -18,6 +18,8 @@ Full screen, notifications off, charger in, volume set, headphones ready.
 That needs her phone in my hands beforehand, which may spoil it. If she has an iPhone, or if it would, use the laptop or a free host.
 
 ## Rehearsal, the day before
+Check that the laptop or phone does not have reduced motion turned on, or she gets the still version. `?motion=full` overrides it. Ask a friend who has not seen the plan to play it once, and watch where they hesitate.
+
 1. Run it once fully with `?preview`, and **allow the microphone** so no prompt interrupts her.
 2. Then open with `?preview&fresh` to check it plays as a first visit.
 3. Record the screen as a backup.

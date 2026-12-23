@@ -16,6 +16,7 @@ The decisions every phase shares. [The plan](../stardust-birthday-prompt.md) say
 | `fresh` | Forgets saved progress, so it plays as a first visit |
 | `quality=low` or `high` | Forces a particle tier |
 | `still` | Forces the still version |
+| `motion=full` | Plays the full version even if the device asks for reduced motion |
 
 ## 2. Scenes
 
@@ -24,7 +25,7 @@ One state machine. Names: `countdown`, `cities`, `words`, `wish`, `reveal`, `pla
 | Scene | Moves on when | Time budget |
 |---|---|---|
 | countdown | the target time passes | |
-| cities | she taps the star | 15 s |
+| cities | she taps the star | 25 s |
 | words | she pulls the ribbon | 25 s |
 | wish | all candles are out | 20 s |
 | reveal | the face has formed and the line has been read | 15 s |
@@ -40,7 +41,7 @@ One state machine. Names: `countdown`, `cities`, `words`, `wish`, `reveal`, `pla
 ## 3. Layout and look
 
 - Design first for a 390 × 844 phone, then 1440 × 900. Respect safe-area insets. Never scroll.
-- The portrait fits within 85% of the height and 94% of the width.
+- While a line is on screen the portrait stays in the top two thirds. With none, it may use 85% of the height. Width up to 94%.
 - One line of text at a time, in the lower third, announced through an `aria-live` region.
 
 Fonts, type scale, colours, formatting and per-scene layout are in [design.md](design.md).
@@ -77,13 +78,13 @@ The raw photo stays in `private/`, which git ignores.
 
 ### 4.4 Shapes
 
-A shape is `positions` (x, y, z per particle), `scales` and flat colours. Particle *i* is the same phrase in every shape. **Particle 0 is her star.**
+A shape is `positions` (x, y, z per particle), `scales` and flat colours. Particle *i* is the same phrase in every shape. **Her star is not one of them:** it is a separate mesh drawn last, so it is never hidden behind phrases.
 
 The shader holds `aFrom` and `aTo` with a per-particle delay and one `uProgress`. When a morph ends, `aTo` is copied into `aFrom`. `uPhotoMix` fades from flat colour to photo colour during the reveal.
 
 ## 5. Rendering
 
-- Plain Three.js, no React wrapper. One instanced quad mesh, one draw call, depth writing off, instances sorted once from far to near.
+- Plain Three.js, no React wrapper. All phrases are one instanced quad mesh and one draw call, with depth writing off and instances sorted once from far to near. The underlay, day-stars, flames and her star are separate small meshes.
 - Cap the device pixel ratio at 2.
 
 ### 5.1 Phrase atlas

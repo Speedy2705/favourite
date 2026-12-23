@@ -122,7 +122,7 @@ No new scenes. Each idea lives inside the journey in section 1. Tiers are the sa
 
 | Idea | Tier | How |
 |---|---|---|
-| **Her star.** One gold star stays with her all the way: it lands in scene 1, ties the ribbon, lights the candles, becomes the glint in her eye in the portrait, and ends as the brightest star in the sky. | Core | One special particle with its own path in every shape and a soft trail. |
+| **Her star.** One gold star stays with her all the way: it lands in scene 1, ties the ribbon, lights the candles, becomes the glint in her eye in the portrait, and ends as the brightest star in the sky. | Core | Its own small mesh drawn on top of the phrases, with a path in every shape and a soft trail. |
 | **My handwriting** for the few lines that matter: the gift tag, "I made a wish too", the birthday message. | Core | A small private capture page records my strokes and their timing on a touchscreen, and the page replays them at the speed I wrote. No scanning or tracing. |
 | **Written the way we talk**, in our Hinglish, not polished greeting-card English. | Core | All copy comes from me and sits in `content.ts`. |
 | **Silence before the big moments.** Sound drops away, the screen goes still, then the next thing happens. | Core | Built into the scene timing. |
@@ -190,7 +190,7 @@ No new scenes. Each idea lives inside the journey in section 1. Tiers are the sa
 
 | Idea | Tier | How |
 |---|---|---|
-| Our memories are the brightest stars. Tapping one shows its title, and lines join them into our own constellation. | Polish | Text from `content.timeline`, no photos. Memories from before day one sit just ahead of it, as "before we knew". |
+| Our memories are the brightest stars. Tapping one shows its title, and lines join them into our own constellation. | Polish | Text from `content.timeline`, no photos, joined in timeline order. The entries have no calendar dates and most happened before day one, so they are their own group and not tied to day-stars. |
 | The Holi star bursts into colour. | Polish | A small particle burst. |
 | Today's star arrives while she watches. | Polish | The last day-star flies in late. |
 | **The rest of the sky is empty.** "I'd like to fill this with you." | Core | Faint unlit points beyond the lit stars, with one line. |
@@ -235,6 +235,8 @@ Restraint keeps it beautiful: one surprise on screen at a time, and scenes 1 to 
 - **South Asia outside India, Africa, Pacific, Americas:** Sinhala, Dhivehi, Swahili, Amharic, Hausa, Yoruba, Igbo, Zulu, Afrikaans, Somali, Hawaiian, Māori, Samoan, Quechua
 
 An entry is dropped if it cannot be verified. Fewer correct phrases beat more doubtful ones. The [draft](stardust/phrases-draft.md) has 90, without Kashmiri and Dogri, which could not be written with any confidence.
+
+The page needs at least 50 verified phrases before Phase 4. Phrases repeat to fill the face, so fewer languages does not mean a thinner portrait.
 
 ### 3.2 Checking translations
 
@@ -416,15 +418,16 @@ There are about four months, so these are comfortable targets.
 
 | By | What |
 |---|---|
-| Mid January 2027 | Phase 1, likeness proven |
-| End of February | Phases 2 and 3, a portrait that already works as a gift. Photo needed by now |
+| Early January 2027 | Photo needed, and Phase 1 started |
+| Mid January | Likeness proven with the real photo |
+| End of February | Phases 2 and 3, a portrait that already works as a gift |
 | End of March | Phase 4, the full story. Words and voice note needed by now |
 | 16 April | Phases 5 and 6 done, then feature freeze |
 | 22 April | Full rehearsal on the device she will see it on, and record a screen video as backup |
 | 23 April, 00:00 | Show her |
 | Idea | Hand her a small card that says where the stars are waiting |
 
-If time runs short, cut in this order: stretch items, phone tilt, sound, hidden finds, hold to hug, paper plane, gift box. **Never cut** the likeness, correct phrases, the face notes, or the phone testing.
+If time runs short, cut in this order: stretch items, phone tilt, sound, hidden finds, hold to hug, paper plane. **Never cut** the likeness, correct phrases, the face notes, or the phone testing.
 
 ---
 
@@ -449,6 +452,17 @@ If time runs short, cut in this order: stretch items, phone tilt, sound, hidden 
 8. My resting heart rate.
 9. How long we have known each other, for the gold candles.
 10. Where we met (which BITS campus), for the meeting point of the two lights.
+
+### Decisions that change the design
+
+| Question | Why it matters |
+|---|---|
+| Will she see it on my laptop or a phone? | Everything is laid out phone first. On localhost the laptop is the likely screen |
+| Will we be together at exactly midnight? | If not, localhost cannot work and the countdown has no audience |
+| Should she keep it afterwards? | Without hosting, the daily hints, later visits and a new star each day are never seen |
+| Do the voice note and write-back still make sense with me beside her? | Both are long-distance ideas |
+| Will the repository be private, or how else do her processed photo files reach my laptop? | Committing them to a public repository publishes her face. Raw files in `private/` vanish with a cloud session |
+| Does Bhojpuri mean something to her? | Scene 2 assumes it is how love sounds at home |
 
 ---
 

@@ -33,4 +33,6 @@ Find out whether a face made of phrases still looks like her. Everything else de
 The photo: front-facing, well lit, the original file.
 
 ## Done when
+The drawn face only tunes the method. This phase passes only with the real photo.
+
 I recognise her at a glance on a phone-sized screen, and can still tell it is made of words. If not after honest tuning, say so and propose another recipe (for example a stronger underlay, or larger phrases over a soft photo).
