@@ -103,7 +103,109 @@ Tiers: **Core** must ship. **Polish** ships if core is solid. **Stretch** only i
 | Sound | Polish | Soft chimes made in code, and one original or properly licensed loop. Mute button always visible. |
 | Friends say it | Stretch | Friends record "I love you" in their mother tongue for her to tap. |
 
-### 2.3 Deliberately left out
+### 2.3 Making it more beautiful and heart touching
+
+No new scenes. Each idea lives inside the journey in section 1. Tiers are the same as above.
+
+#### One thread through everything
+
+| Idea | Tier | How |
+|---|---|---|
+| **Her star.** One gold star stays with her all the way: it lands in scene 1, ties the ribbon, lights the candles, becomes the glint in her eye in the portrait, and ends as the brightest star in the sky. | Core | One special particle with its own path in every shape and a soft trail. |
+| **My handwriting** for the few lines that matter: the gift tag, "I made a wish too", the birthday message. | Core | A small private capture page records my strokes and their timing on a touchscreen, and the page replays them at the speed I wrote. No scanning or tracing. |
+| **Written the way we talk**, in our Hinglish, not polished greeting-card English. | Core | All copy comes from me and sits in `content.ts`. |
+| **Silence before the big moments.** Sound drops away, the screen goes still, then the next thing happens. | Core | Built into the scene timing. |
+| **One little melody that grows**, a few notes in scene 1 and the whole tune at the reveal. | Polish | An original tune, or one I hum, played as a music box with Web Audio. |
+| **The light changes with the story**: night blue, then candle gold, then the warm tones of her face, then dawn. | Polish | One colour palette per scene, blended during transitions. |
+
+#### Scene 0: Shh, not yet
+
+| Idea | Tier | How |
+|---|---|---|
+| The sleeping star is the little character from the main page in a nightcap. | Polish | Reuse its look, with a slow snore. |
+| It talks in its sleep, one small hint a day: a bike ride, colours, a late night. | Polish | A dated list of lines, taken from our timeline. |
+| Poke it three times: "You won the stay-up-all-night bet. Not this one." | Polish | A tap counter. |
+| In the last ten seconds, stars light one by one, then it wakes and is happy to see her. | Polish | Timed from the countdown clock. |
+
+#### Scene 1: Two cities
+
+| Idea | Tier | How |
+|---|---|---|
+| It begins in full dark. One line: "On 23 April 2005, a new star appeared over Gorakhpur." Then it appears. | Core | One star, one line, two seconds of nothing else. |
+| Before the plane, both lights drift to where we met and glow brighter for being together. | Polish | Two curved trails that meet at BITS. |
+| The plane is folded from a letter, and leaves words behind it. | Polish | Phrases shed from the trail, later reused by the gift box. |
+| A postmark: "From Prayagraj. To Manduuu, Gorakhpur." | Polish | Drawn in the handwriting style. |
+
+#### Scene 2: Every way I know to say it
+
+| Idea | Tier | How |
+|---|---|---|
+| The first phrase appears alone and stays long enough to sink in. Then 2, then 10, then all of them, like rain starting. | Core | Staggered start times that speed up. |
+| **Our home languages come first and last**: Bhojpuri for her city and Awadhi for mine. "This is how it sounds where you are from." | Core, if verified | Add Awadhi to the list and check both with family or friends. |
+| The box has a tag: "To Manduuu, from Brhama. No shaking." If she shakes or keeps tapping it, it giggles and a tiny "love you" slips out. | Polish | A wobble animation and one escaping phrase. |
+| The ribbon on screen matches the ribbon on the real gift I hand her. | Polish | Pick the colour once. |
+
+#### Scene 3: Make a wish
+
+| Idea | Tier | How |
+|---|---|---|
+| 22 candles, one for each year. The ones for the years I have known her glow gold. | Polish | Candle colour from a single number in `content.ts`. They light in a quick ripple, not one at a time. |
+| "Close your eyes. Make it a good one." The screen dims and waits. | Core | A pause before the mic starts listening. |
+| Flames lean and shiver with her breath before going out. | Core | Flame shape follows the live mic level. |
+| One stubborn candle relights once, to make her laugh. | Polish | A single scripted relight. Never more than once. |
+| The smoke turns into stars that are still there in the final sky. | Polish | Keep those particles alive between scenes. |
+| "Dinner is still undecided. The cake is not." | Polish | One line, from our "kya khana hai" arguments. A real cake waits beside us. |
+
+#### Scene 4: What I wished for
+
+| Idea | Tier | How |
+|---|---|---|
+| Her face forms with the eyes last, so it feels as if she opens them and looks back. | Core | Longest delay for the eye regions. |
+| Then she blinks once and her smile grows a little. | Polish | A very small shader warp around the eyes and mouth. Remove it if it looks even slightly odd. |
+| A soft heartbeat under the silence, and the phrases move with it. | Polish | A gentle scale pulse tied to the sound. |
+
+#### Scene 5: Play with me
+
+| Idea | Tier | How |
+|---|---|---|
+| **They always come back.** After she has scattered her face a few times, a line appears: "They always come back. So will I." It is about every time we are apart. | Core | Count the scatters and show the line once. |
+| Each face note can also be heard in my voice. | Polish | One short recording per note. |
+| **My heartbeat.** Holding the screen beats at my real pulse: "This is me when I look at you." | Polish | I measure it once, and it sets the pulse rate and vibration. |
+| **Touch it together.** She puts a finger on the screen and I put mine. The two lights drift together and bloom into a heart. | Polish | Two-finger touch detection. A long click on a laptop. |
+| Phrases she taps chime, and playing with them sounds like music. | Polish | Each tap plays a note from a scale that cannot clash. |
+| When she saves the portrait: "Oh, now you want the photo?" | Polish | One line, from "nhi kheechwaungi apke saath photo". |
+
+#### Scene 6: Happy birthday
+
+| Idea | Tier | How |
+|---|---|---|
+| Our memories are the brightest stars. Tapping one shows its title, and lines join them into our own constellation. | Polish | Text from `content.timeline`, no photos. Memories from before day one sit just ahead of it, as "before we knew". |
+| The Holi star bursts into colour. | Polish | A small particle burst. |
+| Today's star arrives while she watches. | Polish | The last day-star flies in late. |
+| **The rest of the sky is empty.** "I'd like to fill this with you." | Core | Faint unlit points beyond the lit stars, with one line. |
+| Night turns to sunrise as her new year starts. | Polish | A background gradient shift. |
+| If the page is hosted later, there is one new star every day she comes back. | Stretch | The count is already live. It only needs hosting. |
+
+#### Scene 7: Look up, and the real world
+
+| Idea | Tier | How |
+|---|---|---|
+| The screen fades to a single small light. Nothing to tap. | Core | No buttons for a few seconds, then a tiny "again?" |
+| I hand her the real gift as the screen goes dark. | My part | |
+| Her word portrait, printed and framed, to keep. | Polish | A script renders it at print size with every phrase readable up close. |
+| A letter on paper, in the same handwriting she just watched. | My part | |
+
+#### If only five of these get built
+
+1. Her star, running through every scene.
+2. My handwriting, replayed as I wrote it.
+3. "They always come back. So will I."
+4. The empty sky waiting to be filled.
+5. The first phrase alone, in the language of her city.
+
+Restraint keeps it beautiful: one surprise on screen at a time, and scenes 1 to 4 stay under 90 seconds.
+
+### 2.4 Deliberately left out
 
 - **Visitor photo upload.** Recommended against. It needs face and depth models downloaded in her browser, adds failure cases, and the gift is *her*. It can be added after the birthday.
 - **A full 3D head.** A single photo cannot give a convincing one, and 2.5D looks better.
@@ -115,7 +217,7 @@ Tiers: **Core** must ship. **Polish** ships if core is solid. **Stretch** only i
 
 ### 3.1 Target: about 95 entries
 
-- **India:** Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi, Assamese, Maithili, Santali, Kashmiri, Nepali, Sindhi, Konkani, Dogri, Manipuri (Meitei), Bodo, Sanskrit, Bhojpuri, Rajasthani, Haryanvi, Chhattisgarhi, Tulu
+- **India:** Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi, Assamese, Maithili, Santali, Kashmiri, Nepali, Sindhi, Konkani, Dogri, Manipuri (Meitei), Bodo, Sanskrit, Bhojpuri, Rajasthani, Haryanvi, Chhattisgarhi, Tulu, Awadhi
 - **Europe:** English, Spanish, French, Portuguese, Italian, German, Dutch, Swedish, Norwegian, Danish, Finnish, Icelandic, Irish, Welsh, Russian, Ukrainian, Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Serbian, Croatian, Greek, Latin, Esperanto
 - **West and Central Asia:** Turkish, Arabic, Persian, Hebrew, Pashto, Georgian, Armenian, Kazakh, Uzbek, Mongolian
 - **East and Southeast Asia:** Mandarin, Cantonese, Japanese, Korean, Vietnamese, Thai, Lao, Khmer, Burmese, Indonesian, Malay, Filipino, Tibetan
@@ -259,7 +361,7 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 
 ### Phase 5: Sparkle
 
-Hold to hug, hidden finds, sound, keep-a-copy, phone tilt, then stretch items. Add them one at a time and keep only what makes it feel better.
+Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, phone tilt, then stretch items. Add them one at a time and keep only what makes it feel better.
 
 **Done when:** nothing added here hurts speed or clarity.
 
@@ -308,6 +410,10 @@ If time runs short, cut in this order: stretch items, phone tilt, sound, hidden 
 4. A voice note, if I record one.
 5. A song, if we have one (humming it myself avoids the rights problem).
 6. The photo.
+7. The few lines written by hand on a touchscreen, using the capture page once it exists.
+8. My resting heart rate.
+9. How long we have known each other, for the gold candles.
+10. Where we met (which BITS campus), for the meeting point of the two lights.
 
 ---
 
