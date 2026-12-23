@@ -11,7 +11,7 @@ Plan sections 2.2 and 2.3.
 2. Light that changes from scene to scene.
 3. Flames that lean, one relighting candle, smoke that becomes stars.
 4. Constellation of our memories from `content.timeline`, text only.
-5. Hold to hug with my heartbeat, then "touch it together".
+5. Hold to hug with my heartbeat, then "hold it together" (F and J).
 6. Hidden finds and their counter.
 7. Sleeping-star hints, the bet line, the last ten seconds.
 8. Blink and smile. Remove at once if it looks odd.
