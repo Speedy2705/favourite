@@ -7,8 +7,9 @@ description: Use when starting or continuing any phase of the stardust birthday 
 2. Run `bash scripts/stardust/setup.sh` if the tools are missing.
 3. Do that phase only. Wait for approval before the next.
 4. Never use a photo from `public/` for the portrait. Raw photos and recordings stay in `private/`.
-5. Verify with the `stardust-verify` skill.
-6. Commit and push as `CLAUDE.md` says.
-7. Report: what works, screenshots, what is not verified, and what is needed from the owner.
+5. For visual decisions, use the `frontend-design` skill if it is available. The colours and layout in the spec come first.
+6. Verify with the `stardust-verify` skill.
+7. Commit and push as `CLAUDE.md` says.
+8. Report: what works, screenshots, what is not verified, and what is needed from the owner.
 
 If a decision changes, update the spec in the same commit, so the next phase reads the truth.
