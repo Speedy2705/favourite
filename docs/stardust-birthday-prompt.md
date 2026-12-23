@@ -13,7 +13,7 @@ This is the plan for a new `#stardust` page, written so it can be handed to Clau
 
 Project skills in `.claude/skills/`: `stardust-phase`, `stardust-verify`, `stardust-phrases`. Tools are set up with `bash scripts/stardust/setup.sh`.
 
-**Status: planning only. Write no code until the owner says so.**
+**Status: planning only. Write no code until the owner says so.** To run every phase in one go, use the [automatic run prompt](stardust/prompts/autopilot.md).
 
 ### Decided
 

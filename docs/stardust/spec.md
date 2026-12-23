@@ -62,7 +62,7 @@ A missing optional value hides its feature. It never shows a placeholder.
   "status": "verified", "sources": ["…", "…"], "checkedBy": "…" }
 ```
 
-Only `verified` entries ship.
+Only `verified` entries ship. While building, `content.allowDrafts` may show the others. It must be `false` for the birthday.
 
 ### 4.3 Portrait assets in `public/stardust/portrait/`
 
