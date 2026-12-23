@@ -1,0 +1,299 @@
+# Stardust: build prompt for the birthday page
+
+This is the plan for a new `#stardust` page, written so it can be handed to Claude Code phase by phase.
+
+**Status: planning only. Write no code until the owner says so.**
+
+---
+
+## 0. The prompt
+
+> You are a senior creative front-end engineer building a birthday gift for someone you love deeply, who is long-distance. Work in `Speedy2705/favourite` (Maritreye: React, TypeScript, Vite, Framer Motion, react-scroll). Read `CLAUDE.md` and this document first. Build one phase at a time. At the end of each phase, show screenshots, say what is and is not verified, and wait for approval. She should smile within the first ten seconds and feel that this could only have been made for her.
+
+### Rules for every phase
+
+- Follow `CLAUDE.md` for commits and pushing.
+- Use **no photo from `public/`** for the portrait. The owner will supply one. Until then, use an original illustrated placeholder face.
+- The existing page keeps working as it does now. Its only change is one hero button.
+- Three.js and everything else for this page is lazy-loaded at `#stardust`.
+- Never split a phrase into letters.
+- No copyrighted music, characters or art.
+- Every delight has a fallback. Nothing she needs may depend on a microphone, sound, motion or WebGL.
+- Ship the core before any stretch item.
+
+---
+
+## 1. The idea
+
+**One cloud of "I love you" that keeps turning into things for her.**
+
+The same phrases are stars, then a gift box, then a birthday cake, then her face, then a heart, then a constellation. Nothing appears from nowhere, so it feels like one continuous piece of magic.
+
+The line that ties it together: she makes a wish, and the next thing she sees is *"I made a wish too. This is it."* The stardust becomes her face.
+
+### Look and feel
+
+A different world from the current scrapbook page: deep indigo night, soft glows, rounded friendly type, slow breathing motion, and dawn colours at the end. The existing gold (`#e5c77e`) is the one thread back to the main site. One thing happens on screen at a time, with very little text.
+
+### Her journey
+
+| Scene | What she sees | What she does |
+|---|---|---|
+| 0. Shh, not yet | Before her birthday only: a sleeping star and a countdown. Tapping it gets "no peeking!" and it rolls over. | Waits, or pokes it |
+| 1. A delivery for you | A tiny paper plane of stars crosses a dotted line from your city to hers and drops a star with her nickname on it. "Headphones on?" | Taps the star (this also unlocks sound) |
+| 2. Every way I know to say it | Phrases drift in from all sides, one readable at first (Hindi), then dozens, then all. They fold into a wrapped gift box that wiggles shyly. | Pulls the ribbon |
+| 3. Make a wish | The box bursts and settles into a cake with candles. | Blows into the mic, or taps each candle |
+| 4. What I wished for | Flames become rising sparks. Dark for one quiet second. Then the phrases fly in and form her face. | Watches |
+| 5. Play with me | The portrait is alive and hers to play with. | Moves, taps, holds |
+| 6. Happy birthday | The camera pulls back. Her portrait is one constellation in a sky with one star for every day of the two of you. Your voice note, your words. | Replays, keeps a copy, writes back |
+
+Scenes 1 to 4 should take under 90 seconds. A quiet "skip" is always there, and later visits offer "go straight to the portrait".
+
+---
+
+## 2. Every idea, and how to build it
+
+Tiers: **Core** must ship. **Polish** ships if core is solid. **Stretch** only if there is time left.
+
+### 2.1 The portrait
+
+| Idea | Tier | How |
+|---|---|---|
+| Face made of phrases | Core | One instanced quad per phrase, textured from a phrase atlas. One draw call. |
+| She is clearly recognisable | Core | Colour each **pixel** of a phrase by sampling the photo at that spot, not one flat colour per phrase. The lettering then acts as a fine mask over the photo and keeps real detail. Add a very faint soft copy of the photo behind once the face has formed. |
+| More detail at eyes, nose, lips | Core | Face landmarks give an importance map. Important areas get smaller, denser phrases. Add glasses frames to the map if she wears them. |
+| Dark hair stays visible on a dark sky | Core | Lift the darkest tones, add a soft halo behind the silhouette and a rim light from depth edges. |
+| 2.5D tilt | Core | A depth map sets each phrase's z. Pointer or finger drag turns the view a few degrees, kept small so it never breaks apart. |
+| Tilt the phone to look around | Polish | Device orientation, offered as a button because iOS asks permission. |
+| Fly in to form the face | Core | The vertex shader moves each phrase from the previous shape to the next with its own delay and a curved path. Eyes arrive last. |
+| Scatter and drift back | Core | The shader pushes phrases away from a short decaying trail of recent pointer positions, so they ease home with no physics state to store. |
+| Read a phrase | Core | A moving pointer scatters. A **resting** pointer (or a tap) lifts the nearest phrase, grows it, and shows language name, how to pronounce it, and where it is spoken. This stops the two gestures fighting. |
+| Gentle breathing | Polish | Slow noise on position, and tiny twinkles now and then. |
+
+### 2.2 Cute and personal moments
+
+| Idea | Tier | How |
+|---|---|---|
+| Gift box, cake, heart, constellation | Core: box and cake. Polish: the rest | Each shape is just a list of target positions and colours for the same phrases, drawn by original code. |
+| Blow out the candles | Core | Web Audio level of low frequencies, with a short calibration for room noise. A "tap the candles" button is always visible. |
+| Touch her eyes, smile, glasses or hair for a note from you | Core | Landmark regions act as tap targets. You write one line for each. This is the most personal feature here. |
+| Your voice | Core if you record it | A short voice note in scene 6, with the words written out too. It will matter more to her than any effect. |
+| Hold to hug | Polish | Holding gathers the phrases into a beating heart. A short vibration where the phone supports it (not iPhone Safari). |
+| Find the hidden ones | Polish | A small counter, "7 ways found". Rare special particles (her nickname, an inside joke, 🤟) each open a tiny secret. Never required. |
+| A star for every day of us | Polish | Reuse `content.counter.startDate` to draw exactly that many stars. |
+| Keep it | Polish | "Save my portrait" downloads a high resolution PNG from the canvas. |
+| Write back | Core | Reuse the existing love-note form. The wish stays secret unless she chooses to tell you. |
+| A hug voucher | Stretch | A little ticket, "good for one very long hug when we meet". |
+| Days until we meet | Stretch | Only if there is a real date. |
+| Sound | Polish | Soft chimes made in code, and one original or properly licensed loop. Mute button always visible. |
+| Friends say it | Stretch | Friends record "I love you" in their mother tongue for her to tap. |
+
+### 2.3 Deliberately left out
+
+- **Visitor photo upload.** Recommended against. It needs face and depth models downloaded in her browser, adds failure cases, and the gift is *her*. It can be added after the birthday.
+- **A full 3D head.** A single photo cannot give a convincing one, and 2.5D looks better.
+- **Automatic speech for every language.** Phone voices are missing for many of them.
+
+---
+
+## 3. Languages, fonts and translations
+
+### 3.1 Target: about 95 entries
+
+- **India:** Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi, Assamese, Maithili, Santali, Kashmiri, Nepali, Sindhi, Konkani, Dogri, Manipuri (Meitei), Bodo, Sanskrit, Bhojpuri, Rajasthani, Haryanvi, Chhattisgarhi, Tulu
+- **Europe:** English, Spanish, French, Portuguese, Italian, German, Dutch, Swedish, Norwegian, Danish, Finnish, Icelandic, Irish, Welsh, Russian, Ukrainian, Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Serbian, Croatian, Greek, Latin, Esperanto
+- **West and Central Asia:** Turkish, Arabic, Persian, Hebrew, Pashto, Georgian, Armenian, Kazakh, Uzbek, Mongolian
+- **East and Southeast Asia:** Mandarin, Cantonese, Japanese, Korean, Vietnamese, Thai, Lao, Khmer, Burmese, Indonesian, Malay, Filipino, Tibetan
+- **South Asia outside India, Africa, Pacific, Americas:** Sinhala, Dhivehi, Swahili, Amharic, Hausa, Yoruba, Igbo, Zulu, Afrikaans, Somali, Hawaiian, Māori, Samoan, Quechua
+
+An entry is dropped if it cannot be verified. Fewer correct phrases beat more doubtful ones.
+
+### 3.2 Checking translations
+
+- Store each entry with language, phrase, romanisation, script, font, sources, and status.
+- Require two independent sources per phrase.
+- Use the right **speaker and listener forms**. Many languages change with who is speaking and to whom (Hindi करता or करती, Arabic, Hebrew, Thai, Vietnamese). Assume a man saying it to a woman until the owner confirms.
+- Use the warm informal "you", not the formal one.
+- Ask friends to check their own languages, especially the Indian ones. Web lists disagree and an AI check is not proof.
+- Unverified entries are left out of the production build.
+
+### 3.3 No empty boxes
+
+- Bundle Noto fonts (open licence), **subset to only the characters used**, including the language names. This keeps large Chinese, Japanese and Korean fonts tiny.
+- Wait for the fonts to load, then draw the phrase atlas with the browser's own text shaping, so Hindi joins and Arabic right-to-left stay correct.
+- A script checks that every character of every phrase exists in its assigned font, and the build fails otherwise.
+- Review a contact sheet of all phrases by eye.
+
+---
+
+## 4. How it is put together
+
+### 4.1 Files
+
+```
+src/stardust/
+  StardustPage.tsx     scene flow, back button, fallbacks
+  engine/              Three.js scene, shaders, phrase atlas, shapes, picking
+  scenes/              countdown, delivery, gift, cake, portrait, finale
+  interactions/        pointer, tilt, blow detection, audio
+  data/phrases.json    verified phrases
+  content.ts           every word you write, in one place
+  stardust.css
+public/stardust/       fonts, portrait assets, voice note, sounds
+scripts/               portrait, font subset and phrase check tools
+```
+
+`App.tsx` adds a `#stardust` check beside the existing `#thank-you` one, with a lazy import. The back button returns to the hero.
+
+### 4.2 One command for the photo
+
+A script turns the supplied photo into ready assets, offline, so her browser runs no AI models:
+
+1. Crop and colour-correct.
+2. Cut out the background (MediaPipe segmentation).
+3. Find face landmarks and build the importance map (MediaPipe Face Landmarker).
+4. Make a depth map (Depth Anything V2 Small, or MiDaS as fallback, both from GitHub releases).
+5. Smooth the depth edges, compress to WebP, and render a still poster.
+
+**Photo to ask for:** one front-facing close-up, head and shoulders, face at least 800 px wide, soft even light, eyes clearly visible, little glare on any glasses, plain background preferred, smiling. Send the original file, not a WhatsApp forward.
+
+### 4.3 Budgets
+
+| Item | Target |
+|---|---|
+| Main page | No Three.js in its bundle |
+| Page download (code, fonts, images) | Under 1 MB, not counting the voice note |
+| Phrases on screen | About 5,000 to 8,000 on phones, 14,000 to 20,000 on computers |
+| Frame rate | 60 on a laptop, at least 45 on a mid-range phone |
+| Slow device | Drop background phrases first, then pixel ratio. The face keeps its detail |
+
+### 4.4 Fallbacks
+
+| Situation | What happens |
+|---|---|
+| Reduced motion | No Three.js. Still word portrait, gentle fades between scenes, tap the candles, tap areas for notes |
+| No WebGL, or it crashes | Same still version |
+| Microphone refused or blocked (common in the browser inside WhatsApp or Instagram) | Tap the candles |
+| Sound off | Everything is also written |
+| Keyboard or screen reader | All actions are buttons, and the portrait has a description |
+
+iPhone notes: audio and microphone need a tap first. Turn echo cancellation off and stop the mic before playing sound, since a [WebKit report](https://bugs.webkit.org/show_bug.cgi?id=326286) describes crackling on iOS 27.
+
+---
+
+## 5. Phases
+
+### Phase 0: Decide and collect
+
+1. Answer the questions in section 7.
+2. Make the repository private, or accept that it can be seen (section 6).
+3. Pick the host and confirm the current site builds and deploys.
+
+**Done when:** the date, her phone, the host and the speaker forms are known.
+
+### Phase 1: Prove the likeness
+
+The riskiest part comes first. Phrases are wide, so a face made of them can easily turn to mush on a phone.
+
+1. Draw the original placeholder face.
+2. Build the photo script.
+3. Render a still portrait with a small set of phrases in several scripts.
+4. Tune size, density, per-pixel colour, the faint backing and dark areas.
+5. Repeat with the real photo as soon as it arrives.
+
+**Done when:** on a phone-sized screen, the owner recognises her at a glance. If not, change the recipe before building anything else.
+
+### Phase 2: Words
+
+1. Collect and verify phrases.
+2. Subset the fonts and build the atlas.
+3. Add the coverage check and contact sheet.
+
+**Done when:** every shipped phrase is verified and renders correctly.
+
+### Phase 3: The living portrait
+
+1. Add the `#stardust` route, hero button and back button.
+2. Add depth tilt, fly-in, scatter and return.
+3. Add reading a phrase, and the face-area notes.
+4. Add phone particle counts and automatic quality.
+5. Add the still version.
+
+**Done when:** this page alone would already be a good gift. This is the safe point to deploy.
+
+### Phase 4: The story
+
+1. Scene flow with skip and replay.
+2. Paper plane delivery.
+3. Phrase cloud, gift box, ribbon pull.
+4. Cake and candles with blow detection.
+5. "I made a wish too" reveal.
+6. Finale: constellation, voice note, write back.
+7. Countdown gate with a private preview switch for the owner.
+
+**Done when:** it plays through on a phone with the mic, without the mic, and with reduced motion.
+
+### Phase 5: Sparkle
+
+Hold to hug, hidden finds, sound, keep-a-copy, phone tilt, then stretch items. Add them one at a time and keep only what makes it feel better.
+
+**Done when:** nothing added here hurts speed or clarity.
+
+### Phase 6: Make it unbreakable
+
+1. Lint and build, then a code review pass.
+2. Playwright screenshots at phone and desktop sizes, with reduced motion, mic refused and WebGL off.
+3. Check the countdown on both sides of midnight and in another timezone.
+4. Confirm the main page is unchanged and its bundle has no Three.js.
+5. **The owner tests on real phones**, including one like hers, opening the link from the app you will send it through. Automated tests cannot stand in for this.
+
+**Done when:** a full run on a real phone has no rough edges.
+
+### Phase 7: The day
+
+| When | What |
+|---|---|
+| As early as possible | Photo, face notes, voice note |
+| Three days before | Feature freeze. Bug fixes and words only |
+| One day before | Deploy, rehearse on a real phone, record a screen video as backup |
+| Midnight, her time | Send the link |
+| Idea | Courier a small card with a QR code to the page, so something real arrives too |
+
+If time runs short, cut in this order: stretch items, phone tilt, sound, hidden finds, hug, paper plane, gift box. **Never cut** the likeness, correct phrases, the face notes, or the phone testing.
+
+---
+
+## 6. Risks to know
+
+- **The repository is public.** Anyone can see the photos, the letter and this plan, so she could find the surprise early. Making the repository private fixes that for the code, but the deployed site stays open to anyone with the link.
+- **The countdown is a playful gate, not security.** The files can still be fetched early.
+- **Translations** can only be as good as the people who check them.
+- **iPhone behaviour** (mic, sound, tilt) cannot be verified from the development container.
+
+---
+
+## 7. Questions for you
+
+1. What date is her birthday, and what timezone will she be in?
+2. Which phone and browser does she use?
+3. Where is the site hosted, or where should it be?
+4. Should the "I love you" forms be a man speaking to a woman?
+5. What name should the page call her, and which two cities does the plane fly between?
+6. Your words: one line each for eyes, smile, glasses and hair, a birthday message, and two or three inside jokes.
+7. Will you record a voice note?
+8. Is there a song that is yours? (It can only be used with rights to it. Humming it yourself works and is sweeter.)
+9. How old is she turning, if you want that many candles?
+10. The photo, when you are ready.
+
+---
+
+## References
+
+- [Three.js depth portrait guide](https://flavioow.github.io/threejs-depth-portrait/docs/en/): depth-map parallax on a flat photo
+- [Codrops: interactive particles](https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/): particles coloured from an image
+- [Codrops: dreamy GPGPU particles](https://tympanus.net/codrops/2024/12/19/crafting-a-dreamy-particle-effect-with-three-js-and-gpgpu/): motion ideas
+- [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker): face regions
+- [Omniglot: "I love you" in many languages](https://omniglot.com/language/phrases/iloveyou.htm): first source for phrases
+- [lixwish](https://awesome.ecosyste.ms/projects/github.com%2Felixpo%2Flixwish): an existing blow-the-candles page
+
+Tools for the work: Three.js, Framer Motion (already in the project), MediaPipe and a depth model (offline only), `fonttools` for subsetting, and Playwright for screenshots. No paid service or connector is needed.
