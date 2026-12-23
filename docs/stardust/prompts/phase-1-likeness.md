@@ -10,7 +10,7 @@ Spec sections 3, 4.3 and 5, and design sections 1 and 5.
 Find out whether a face made of phrases still looks like her. Everything else depends on this.
 
 ## Steps
-1. Draw an original placeholder face (head, shoulders, hair, eyes, glasses, mouth) in code, saved under `scripts/stardust/placeholder/`. It must be detected by the face model. Use no photo from `public/`.
+1. Draw an original placeholder face (head, shoulders, hair, eyes, glasses, mouth) in code under `scripts/stardust/placeholder/`, and put its processed assets in `public/stardust/placeholder/`. It must be detected by the face model. Use no photo from `public/`.
 2. Write `scripts/stardust/portrait.py <photo> [--out public/stardust/portrait]`:
    1. Fix EXIF rotation, then crop 4:5 around the face landmarks, with room above the hair.
    2. Gently lift shadows, so black hair separates from the night sky.

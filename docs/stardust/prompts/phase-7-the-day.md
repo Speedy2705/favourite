@@ -6,6 +6,7 @@
 ## A week before
 - Freeze features. Fix only bugs and words.
 - On my laptop: `git pull`, `npm ci`, run the photo script, `npm run build`, then `npm run preview`.
+- If the photo script will not run on my laptop, process the photo in a cloud session and send me the files to copy into `public/stardust/portrait/`.
 - Do not clear `public/stardust/portrait/`. It exists only on this laptop, so keep a copy.
 
 ## Rehearsal, the day before

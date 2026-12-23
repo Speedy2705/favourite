@@ -74,7 +74,7 @@ Only `verified` entries ship.
 | `meta.json` | Size, eye and mouth positions, region boxes |
 | `poster.webp` | The still word portrait |
 
-The raw photo stays in `private/`. Git ignores both it and this folder of assets. If the folder is empty, the page uses the placeholder's assets from `scripts/stardust/placeholder/`.
+The raw photo stays in `private/`. Git ignores both it and this folder of assets. If the folder is empty, the page uses the committed placeholder assets in `public/stardust/placeholder/`.
 
 ### 4.4 Shapes
 
