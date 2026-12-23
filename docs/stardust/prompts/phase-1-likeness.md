@@ -19,9 +19,9 @@ Find out whether a face made of phrases still looks like her. Everything else de
    5. **Depth from the face landmarks**: interpolate their `z` over the face mesh, then round off hair and shoulders using distance from the mask edge. Blur and normalise. No depth model is needed.
    6. Write `color.webp`, `depth.webp`, `mask.png`, `meta.json`.
 3. Make a throwaway test page, shown only in development, that fills the mask with row-packed phrases in six scripts and colours each pixel from the photo.
-4. Capture screenshots at phone and laptop size while trying: row heights, 2 or 3 layers, SemiBold against Regular, underlay 0 to 25%, shadow lift, halo and rim light.
+4. Capture screenshots at laptop sizes while trying: row heights, 2 or 3 layers, SemiBold against Regular, underlay 0 to 25%, shadow lift, halo and rim light.
 5. Show me the three best side by side, with particle counts.
-6. When the real photo arrives, put it in `private/`, run the script and repeat step 4.
+6. When the real photo arrives, put it in `private/`, run the script and repeat step 4. Do not commit the photo or its output. I will run the same script on my laptop.
 
 ## Watch out for
 - Sparse thin lettering looks dim. Fix it with weight, layers and underlay before adding particles.
@@ -35,4 +35,4 @@ The photo: front-facing, well lit, the original file.
 ## Done when
 The drawn face only tunes the method. This phase passes only with the real photo.
 
-I recognise her at a glance on a phone-sized screen, and can still tell it is made of words. If not after honest tuning, say so and propose another recipe (for example a stronger underlay, or larger phrases over a soft photo).
+I recognise her at a glance on my laptop screen, and can still tell it is made of words. If not after honest tuning, say so and propose another recipe (for example a stronger underlay, or larger phrases over a soft photo).

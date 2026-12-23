@@ -23,7 +23,7 @@ Correct phrases that render correctly on any device.
 6. Render a contact sheet and show it to me.
 
 ## Known from a trial run
-90 phrases, 29 fonts, about 163 KB of subsets at Regular weight, and no pixel differences. SemiBold exists for all of them but has not been tested. Playpen Sans Deva 500 is about 215 KB, so keep to one weight to stay under the 1 MB page budget.
+90 phrases, 29 fonts, about 163 KB of subsets at Regular weight, and no pixel differences. SemiBold exists for all of them but has not been tested. Playpen Sans Deva 500 is about 215 KB, so keep to one weight.
 
 ## Watch out for
 - A contact sheet cannot prove spelling, and a glyph check cannot prove shaping. Run all the checks.

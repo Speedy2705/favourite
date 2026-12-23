@@ -15,7 +15,7 @@ These are drafts to rewrite in your own voice. Fill the last column, or leave it
 | cities.second | cities | Prayagraj didn't know yet. | |
 | cities.meet | cities | Then they found each other. | |
 | cities.postmark | cities | From Prayagraj. To Manduuu, Gorakhpur. | |
-| cities.tap | cities | Headphones on? Tap your star. | |
+| cities.tap | cities | Sound up? Click your star. | |
 | words.first | words | This is how it sounds where you're from. | |
 | words.all | words | And everywhere else. | |
 | gift.tag | words | To Manduuu, from Brhama. No shaking. | |
@@ -24,15 +24,15 @@ These are drafts to rewrite in your own voice. Fill the last column, or leave it
 | wish.close | wish | Close your eyes. Make it a good one. | |
 | wish.why | wish | May I listen for your breath? Nothing is recorded. | |
 | wish.blow | wish | Now blow. | |
-| wish.tap | wish | or tap the candles | |
+| wish.tap | wish | or click the candles | |
 | wish.relight | wish | That one's stubborn. Like someone I know. | |
 | wish.dinner | wish | Dinner is still undecided. The cake is not. | |
 | reveal.line | reveal | I made a wish too. This is it. | |
-| play.hint | play | Touch it. Hold still to read. | |
+| play.hint | play | Move through it. Rest to read. | |
 | play.back | play | They always come back. So will I. | |
 | play.save | play | Oh, now you want the photo? | |
 | play.heart | play | This is me when I look at you. | |
-| play.together | play | Put your finger here. I'll put mine. | |
+| play.together | play | Hold F. I'll hold J. | |
 | play.found | play | {n} ways found | |
 | play.next | play | One more thing | |
 | sky.title | sky | Happy birthday, Manduuu. | |
@@ -42,7 +42,7 @@ These are drafts to rewrite in your own voice. Fill the last column, or leave it
 | sky.voucher | sky | Good for one very long hug. Redeemable right now. | |
 | sky.write | sky | Tell me something | |
 | sky.next | sky | Look up | |
-| lookup.line | lookup | Now put the phone down. I'm right here. | |
+| lookup.line | lookup | Now look up. I'm right here. | |
 | lookup.again | lookup | again? | |
 | ui.skip | all | Skip | |
 | ui.back | all | Back | |

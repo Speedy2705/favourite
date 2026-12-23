@@ -20,14 +20,16 @@ Project skills in `.claude/skills/`: `stardust-phase`, `stardust-verify`, `stard
 | Topic | Answer |
 |---|---|
 | The day | Friday 23 April 2027, turning 22. Unlocks at 00:00 India time |
-| Where we will be | Same city, so the page is shown with me there |
-| Her browser | Chrome |
-| Hosting | Localhost only for now |
+| Where we will be | Together. She sees it on **my laptop**, with me beside her |
+| Browser | Chrome |
+| Hosting | Localhost only |
 | Translations | A man speaking to a woman |
 | Name on the page | Manduuu |
 | The plane | From Prayagraj (my birthplace) to Gorakhpur (hers) |
 
 Still to come from me: the photo, face notes, birthday message, inside jokes, voice note and song.
+
+**Design for a laptop first.** A narrow window must not break, but phones are not a target.
 
 ---
 
@@ -64,14 +66,14 @@ A different world from the current scrapbook page: a clearly indigo night, marig
 
 | Scene | What she sees | What she does |
 |---|---|---|
-| 0. Shh, not yet | Before her birthday only: a sleeping star and a countdown. Tapping it gets "no peeking!" and it rolls over. | Waits, or pokes it |
-| 1. Two cities | A star lights over Prayagraj and another over Gorakhpur, where each of you began. A tiny paper plane of stars flies from mine to hers and drops a star named Manduuu. | Taps the star (this also unlocks sound) |
+| 0. Shh, not yet | Before her birthday only: a sleeping star and a countdown. Clicking it gets "no peeking!" and it rolls over. | Waits, or pokes it |
+| 1. Two cities | A star lights over Prayagraj and another over Gorakhpur, where each of you began. A tiny paper plane of stars flies from mine to hers and drops a star named Manduuu. | Clicks the star (this also unlocks sound) |
 | 2. Every way I know to say it | Phrases drift in from all sides, one readable at first (Bhojpuri once verified, otherwise Hindi), then dozens, then all. They fold into a wrapped gift box that wiggles shyly. | Pulls the ribbon |
-| 3. Make a wish | The box bursts and settles into a cake with candles. | Blows into the mic, or taps each candle |
+| 3. Make a wish | The box bursts and settles into a cake with candles. | Blows at the laptop, or clicks each candle |
 | 4. What I wished for | Flames become rising sparks. Dark for one quiet second. Then the phrases fly in and form her face. | Watches |
-| 5. Play with me | The portrait is alive and hers to play with. | Moves, taps, holds |
+| 5. Play with me | The portrait is alive and hers to play with. | Moves, clicks, holds |
 | 6. Happy birthday | The camera pulls back. Her portrait is one constellation in a sky with one star for every day of the two of you. Your voice note, your words. | Replays, keeps a copy, writes back |
-| 7. Look up | "Now put the phone down. I'm right here." | Gets the hug |
+| 7. Look up | "Now look up. I'm right here." | Gets the hug |
 
 Scenes 1 to 4 should take under 90 seconds. A quiet "skip" is always there, and later visits offer "go straight to the portrait".
 
@@ -89,11 +91,10 @@ Tiers: **Core** must ship. **Polish** ships if core is solid. **Stretch** only i
 | She is clearly recognisable | Core | Colour each **pixel** of a phrase by sampling the photo at that spot, not one flat colour per phrase. The lettering then acts as a fine mask over the photo and keeps real detail. Add a very faint soft copy of the photo behind once the face has formed. |
 | More detail at eyes, nose, lips | Core | Face landmarks give an importance map. Important areas get smaller, denser phrases. Add glasses frames to the map if she wears them. |
 | Dark hair stays visible on a dark sky | Core | Lift the darkest tones, add a soft halo behind the silhouette and a rim light from depth edges. |
-| 2.5D tilt | Core | A depth map sets each phrase's z. Pointer or finger drag turns the view a few degrees, kept small so it never breaks apart. |
-| Tilt the phone to look around | Polish | Device orientation, offered as a button because iOS asks permission. |
+| 2.5D tilt | Core | A depth map sets each phrase's z. The view turns a few degrees to follow the mouse, kept small so it never breaks apart. |
 | Fly in to form the face | Core | The vertex shader moves each phrase from the previous shape to the next with its own delay and a curved path. Eyes arrive last. |
 | Scatter and drift back | Core | The shader pushes phrases away from a short decaying trail of recent pointer positions, so they ease home with no physics state to store. |
-| Read a phrase | Core | A moving pointer scatters. A **resting** pointer (or a tap) lifts the nearest phrase, grows it, and shows language name, how to pronounce it, and where it is spoken. This stops the two gestures fighting. |
+| Read a phrase | Core | A moving pointer scatters. A **resting** pointer (or a click) lifts the nearest phrase, grows it, and shows language name, how to pronounce it, and where it is spoken. This stops the two gestures fighting. |
 | Gentle breathing | Polish | Slow noise on position, and tiny twinkles now and then. |
 
 ### 2.2 Cute and personal moments
@@ -102,17 +103,17 @@ Tiers: **Core** must ship. **Polish** ships if core is solid. **Stretch** only i
 |---|---|---|
 | "I'm right here" ending | Core | The last screen goes quiet and hands the moment to the two of you. |
 | Gift box, cake, heart, constellation | Core: box and cake. Polish: the rest | Each shape is just a list of target positions and colours for the same phrases, drawn by original code. |
-| Blow out the candles | Core | Web Audio level of low frequencies, with a short calibration for room noise. A "tap the candles" button is always visible. |
-| Touch her eyes, smile, glasses or hair for a note from you | Core | Landmark regions act as tap targets. You write one line for each. This is the most personal feature here. |
+| Blow out the candles | Core | Web Audio level of low frequencies, with a short calibration for room noise. A "click the candles" button is always visible. |
+| Touch her eyes, smile, glasses or hair for a note from you | Core | Landmark regions act as click targets. You write one line for each. This is the most personal feature here. |
 | Your voice | Core if you record it | A short voice note in scene 6, with the words written out too. It will matter more to her than any effect. |
-| Hold to hug | Polish | Holding gathers the phrases into a beating heart. A short vibration where the phone supports it (not iPhone Safari). |
+| Hold to hug | Polish | Holding the mouse button or space bar gathers the phrases into a beating heart. |
 | Find the hidden ones | Polish | A small counter, "7 ways found". Rare special particles (her nickname, an inside joke, 🤟) each open a tiny secret. Never required. |
 | A star for every day of us | Polish | Reuse `content.counter.startDate` to draw exactly that many stars (253 on her birthday). |
 | Keep it | Polish | "Save my portrait" downloads a high resolution PNG from the canvas. |
 | Write back | Core | Reuse the existing love-note form. The wish stays secret unless she chooses to tell you. |
 | A hug voucher | Polish | A little ticket, "good for one very long hug, redeemable right now". |
 | Sound | Polish | Soft chimes made in code, and one original or properly licensed loop. Mute button always visible. |
-| Friends say it | Stretch | Friends record "I love you" in their mother tongue for her to tap. |
+| Friends say it | Stretch | Friends record "I love you" in their mother tongue for her to play. |
 
 ### 2.3 Making it more beautiful and heart touching
 
@@ -134,8 +135,8 @@ No new scenes. Each idea lives inside the journey in section 1. Tiers are the sa
 | Idea | Tier | How |
 |---|---|---|
 | The sleeping star is the little character from the main page in a nightcap. | Polish | Reuse its look, with a slow snore. |
-| It talks in its sleep, one small hint a day: a bike ride, colours, a late night. | Polish | A dated list of lines, taken from our timeline. |
-| Poke it three times: "You won the stay-up-all-night bet. Not this one." | Polish | A tap counter. |
+| It talks in its sleep while she waits: a bike ride, colours, a late night. | Polish | A few lines from our timeline, a few seconds apart. |
+| Poke it three times: "You won the stay-up-all-night bet. Not this one." | Polish | A click counter. |
 | In the last ten seconds, stars light one by one, then it wakes and is happy to see her. | Polish | Timed from the countdown clock. |
 
 #### Scene 1: Two cities
@@ -153,7 +154,7 @@ No new scenes. Each idea lives inside the journey in section 1. Tiers are the sa
 |---|---|---|
 | The first phrase appears alone and stays long enough to sink in. Then 2, then 10, then all of them, like rain starting. | Core | Staggered start times that speed up. |
 | **Our home languages come first and last**: Bhojpuri for her city and Awadhi for mine. "This is how it sounds where you are from." | Core, if verified | Add Awadhi to the list and check both with family or friends. |
-| The box has a tag: "To Manduuu, from Brhama. No shaking." If she shakes or keeps tapping it, it giggles and a tiny "love you" slips out. | Polish | A wobble animation and one escaping phrase. |
+| The box has a tag: "To Manduuu, from Brhama. No shaking." If she shakes it with the mouse or keeps clicking, it giggles and a tiny "love you" slips out. | Polish | A wobble animation and one escaping phrase. |
 | The ribbon on screen matches the ribbon on the real gift I hand her. | Polish | Pick the colour once. |
 
 #### Scene 3: Make a wish
@@ -181,27 +182,26 @@ No new scenes. Each idea lives inside the journey in section 1. Tiers are the sa
 |---|---|---|
 | **They always come back.** After she has scattered her face a few times, a line appears: "They always come back. So will I." It is about every time we are apart. | Core | Count the scatters and show the line once. |
 | Each face note can also be heard in my voice. | Polish | One short recording per note. |
-| **My heartbeat.** Holding the screen beats at my real pulse: "This is me when I look at you." | Polish | I measure it once, and it sets the pulse rate and vibration. |
-| **Touch it together.** She puts a finger on the screen and I put mine. The two lights drift together and bloom into a heart. | Polish | Two-finger touch detection. A long click on a laptop. |
-| Phrases she taps chime, and playing with them sounds like music. | Polish | Each tap plays a note from a scale that cannot clash. |
+| **My heartbeat.** Holding it beats at my real pulse: "This is me when I look at you." | Polish | I measure it once, and it sets the pulse rate. |
+| **Hold it together.** "Hold F. I'll hold J." Two lights drift in from each side and bloom into a heart, only while we both hold. | Polish | Two keys held at once, the two with bumps under our fingers. |
+| Phrases she clicks chime, and playing with them sounds like music. | Polish | Each click plays a note from a scale that cannot clash. |
 | When she saves the portrait: "Oh, now you want the photo?" | Polish | One line, from "nhi kheechwaungi apke saath photo". |
 
 #### Scene 6: Happy birthday
 
 | Idea | Tier | How |
 |---|---|---|
-| Our memories are the brightest stars. Tapping one shows its title, and lines join them into our own constellation. | Polish | Text from `content.timeline`, no photos, joined in timeline order. The entries have no calendar dates and most happened before day one, so they are their own group and not tied to day-stars. |
+| Our memories are the brightest stars. Clicking one shows its title, and lines join them into our own constellation. | Polish | Text from `content.timeline`, no photos, joined in timeline order. The entries have no calendar dates and most happened before day one, so they are their own group and not tied to day-stars. |
 | The Holi star bursts into colour. | Polish | A small particle burst. |
 | Today's star arrives while she watches. | Polish | The last day-star flies in late. |
 | **The rest of the sky is empty.** "I'd like to fill this with you." | Core | Faint unlit points beyond the lit stars, with one line. |
 | Night turns to sunrise as her new year starts. | Polish | A background gradient shift. |
-| If the page is hosted later, there is one new star every day she comes back. | Stretch | The count is already live. It only needs hosting. |
 
 #### Scene 7: Look up, and the real world
 
 | Idea | Tier | How |
 |---|---|---|
-| The screen fades to a single small light. Nothing to tap. | Core | No buttons for a few seconds, then a tiny "again?" |
+| The screen fades to a single small light. Nothing to click. | Core | No buttons for a few seconds, then a tiny "again?" |
 | I hand her the real gift as the screen goes dark. | My part | |
 | Her word portrait, printed and framed, to keep. | Polish | A script renders it at print size with every phrase readable up close. |
 | A letter on paper, in the same handwriting she just watched. | My part | |
@@ -275,7 +275,7 @@ src/stardust/
   data/phrases.json    verified phrases
   content.ts           every word you write, in one place
   stardust.css
-public/stardust/       fonts, portrait assets, voice note, sounds
+public/stardust/       fonts, sounds; portrait and voice note stay local (git ignores them)
 scripts/               portrait, font subset and phrase check tools
 ```
 
@@ -293,35 +293,35 @@ A script turns the supplied photo into ready assets, offline, so her browser run
 
 **Photo to ask for:** one front-facing close-up, head and shoulders, face at least 800 px wide, soft even light, eyes clearly visible, little glare on any glasses, plain background preferred, smiling. Send the original file, not a WhatsApp forward.
 
-### 4.3 Running it on localhost
+### 4.3 Running it on my laptop
 
-The microphone works only on `localhost` or HTTPS. A plain `http://` address on the local network will not do.
+The microphone works on `localhost`, so nothing needs hosting.
 
-- **On my laptop:** run it and show it on localhost.
-- **On her phone:** if it is Android, connect by USB and use Chrome's port forwarding, so her phone sees `localhost`.
-- **Later, if she should keep it:** a free host such as Netlify or Vercel, which also works with a private repository.
+- `npm run build`, then `npm run preview`, and open the address it prints in Chrome, full screen.
+- **Her photo never goes into the repository.** I run the photo script on my laptop, and its output in `public/stardust/portrait/` is ignored by git. The same applies to voice recordings.
+- If the portrait files are missing, the page shows the drawn placeholder, so it still runs anywhere.
 
 ### 4.4 Budgets
 
 | Item | Target |
 |---|---|
 | Main page | No Three.js in its bundle |
-| Page download (code, fonts, images) | Under 1 MB, not counting the voice note |
-| Phrases on screen | About 1,500 to 3,000 on phones, 4,000 to 8,000 on laptops. Many more would merge into a solid photo |
-| Frame rate | 60 on a laptop, at least 45 on a mid-range phone |
-| Slow device | Drop background phrases first, then pixel ratio. The face keeps its detail |
+| Load time on my laptop | Ready within 2 seconds |
+| Phrases on screen | About 4,000 to 8,000. Many more would merge into a solid photo |
+| Frame rate | 60 |
+| Slow moment | Drop background phrases first, then pixel ratio. The face keeps its detail |
 
 ### 4.5 Fallbacks
 
 | Situation | What happens |
 |---|---|
-| Reduced motion | No Three.js. Still word portrait, gentle fades between scenes, tap the candles, tap areas for notes |
+| Reduced motion | No Three.js. Still word portrait, gentle fades between scenes, click the candles, click areas for notes |
 | No WebGL, or it crashes | Same still version |
-| Microphone refused or blocked (common in the browser inside WhatsApp or Instagram) | Tap the candles |
+| Microphone refused, or the room is too noisy | Click the candles |
 | Sound off | Everything is also written |
 | Keyboard or screen reader | All actions are buttons, and the portrait has a description |
 
-iPhone notes: audio and microphone need a tap first. Turn echo cancellation off and stop the mic before playing sound, since a [WebKit report](https://bugs.webkit.org/show_bug.cgi?id=326286) describes crackling on iOS 27.
+Sound and microphone start only after her first click. Stop the microphone before playing sound.
 
 ---
 
@@ -332,9 +332,9 @@ iPhone notes: audio and microphone need a tap first. Turn echo cancellation off 
 Mostly done: the site builds and lints, Three.js and the tools are installed, and both face models run.
 
 1. Make the repository private, or accept that it can be seen (section 6).
-2. Find out whether her phone is Android or iPhone.
+2. Run the setup script and the site once on my laptop.
 
-**Done when:** the phone is known. [Full prompt](stardust/prompts/phase-0-setup.md)
+**Done when:** the site runs on my laptop. [Full prompt](stardust/prompts/phase-0-setup.md)
 
 ### Phase 1: Prove the likeness
 
@@ -346,7 +346,7 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 4. Tune size, density, per-pixel colour, the faint backing and dark areas.
 5. Repeat with the real photo as soon as it arrives.
 
-**Done when:** on a phone-sized screen, the owner recognises her at a glance. If not, change the recipe before building anything else.
+**Done when:** on my laptop screen, I recognise her at a glance. If not, change the recipe before building anything else.
 
 [Full prompt](stardust/prompts/phase-1-likeness.md)
 
@@ -366,7 +366,7 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 2. Add depth tilt, fly-in, scatter and return.
 3. Add reading a phrase, and the face-area notes.
 4. Add the eyes-last reveal and "They always come back. So will I."
-5. Add phone particle counts and automatic quality.
+5. Add particle counts and automatic quality.
 6. Add the still version.
 
 **Done when:** this page alone would already be a good gift. This is the safe point to deploy.
@@ -385,13 +385,13 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 8. Finale: constellation, the empty sky, voice note, write back, and the quiet "I'm right here" screen.
 9. Countdown gate (00:00, 23 April 2027, India time) with a private preview switch for me.
 
-**Done when:** it plays through on a phone with the mic, without the mic, and with reduced motion.
+**Done when:** it plays through on my laptop with the mic, without the mic, and with reduced motion.
 
 [Full prompt](stardust/prompts/phase-4-story.md)
 
 ### Phase 5: Sparkle
 
-Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, phone tilt, then stretch items. Add them one at a time and keep only what makes it feel better.
+Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, then stretch items. Add them one at a time and keep only what makes it feel better.
 
 **Done when:** nothing added here hurts speed or clarity.
 
@@ -400,13 +400,13 @@ Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, 
 ### Phase 6: Make it unbreakable
 
 1. Lint and build, then a code review pass.
-2. Playwright screenshots at phone and desktop sizes, with reduced motion, mic refused and WebGL off.
+2. Playwright screenshots at laptop sizes and one narrow window, with reduced motion, mic refused and WebGL off.
 3. Check the countdown on both sides of midnight and in another timezone.
 4. Confirm the main page is unchanged and its bundle has no Three.js.
 5. Send a test note through the write-back form. FormSubmit must be activated first (see `README.md`).
-6. **I test on the real devices** it will be shown on, including her phone if she will use it. Automated tests cannot stand in for this.
+6. **I test on my laptop**, with its own microphone and speakers. Automated tests cannot stand in for this.
 
-**Done when:** a full run on a real phone has no rough edges.
+**Done when:** a full run on my laptop has no rough edges.
 
 [Full prompt](stardust/prompts/phase-6-unbreakable.md)
 
@@ -423,45 +423,42 @@ There are about four months, so these are comfortable targets.
 | End of February | Phases 2 and 3, a portrait that already works as a gift |
 | End of March | Phase 4, the full story. Words and voice note needed by now |
 | 16 April | Phases 5 and 6 done, then feature freeze |
-| 22 April | Full rehearsal on the device she will see it on, and record a screen video as backup |
+| 22 April | Full rehearsal on my laptop, and record a screen video as backup |
 | 23 April, 00:00 | Show her |
 | Idea | Hand her a small card that says where the stars are waiting |
 
-If time runs short, cut in this order: stretch items, phone tilt, sound, hidden finds, hold to hug, paper plane. **Never cut** the likeness, correct phrases, the face notes, or the phone testing.
+If time runs short, cut in this order: stretch items, sound, hidden finds, hold to hug, paper plane. **Never cut** the likeness, correct phrases, the face notes, or the laptop rehearsal.
 
 ---
 
 ## 6. Risks to know
 
-- **The repository is public.** Anyone can see the photos, the letter and this plan, including her birth date and both birthplaces, so she could find the surprise early. Making the repository private fixes that for the code, but the deployed site stays open to anyone with the link.
+- **The repository is public.** Anyone can see the photos, the letter and this plan, including her birth date and both birthplaces, so she could find the surprise early. Making the repository private fixes that.
 - **The countdown is a playful gate, not security.** The files can still be fetched early.
 - **Translations** can only be as good as the people who check them.
-- **iPhone behaviour** (mic, sound, tilt) cannot be verified from the development container.
+- **Her face on my laptop screen, the microphone and speed** cannot be verified from the development container.
 
 ---
 
 ## 7. Still needed from me
 
-1. Whether her phone is Android or iPhone.
+1. My laptop's system (macOS, Windows or Linux) and screen size.
 2. One line each for her eyes, smile, glasses and hair.
 3. A birthday message and two or three inside jokes.
 4. A voice note, if I record one.
 5. A song, if we have one (humming it myself avoids the rights problem).
 6. The photo.
-7. The few lines written by hand on a touchscreen, using the capture page once it exists.
+7. The few lines written by hand, using the capture page once it exists. Opened on my phone if the laptop has no touchscreen.
 8. My resting heart rate.
 9. How long we have known each other, for the gold candles.
 10. Where we met (which BITS campus), for the meeting point of the two lights.
 
-### Decisions that change the design
+### Still to decide
 
 | Question | Why it matters |
 |---|---|
-| Will she see it on my laptop or a phone? | Everything is laid out phone first. On localhost the laptop is the likely screen |
-| Will we be together at exactly midnight? | If not, localhost cannot work and the countdown has no audience |
-| Should she keep it afterwards? | Without hosting, the daily hints, later visits and a new star each day are never seen |
-| Do the voice note and write-back still make sense with me beside her? | Both are long-distance ideas |
-| Will the repository be private, or how else do her processed photo files reach my laptop? | Committing them to a public repository publishes her face. Raw files in `private/` vanish with a cloud session |
+| Will it be exactly midnight? | If she sees it later, the countdown and sleeping star never appear and can be dropped |
+| Keep the voice note and write-back? | I will be beside her. Suggested: say it aloud instead, and leave write-back out |
 | Does Bhojpuri mean something to her? | Scene 2 assumes it is how love sounds at home |
 
 ---

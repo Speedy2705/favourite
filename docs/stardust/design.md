@@ -29,19 +29,19 @@ Also compared: Baloo 2, Gotu, Tiro Devanagari Hindi, Tillana, Amita, Laila, Moda
 
 ## 3. Type scale
 
-Sizes are for a 390 px phone. On a laptop, multiply by about 1.25 with `clamp()`.
+Sizes are for a 1440 × 900 laptop screen, scaled with `clamp()` for other sizes.
 
 | Role | Size | Line height | Weight |
 |---|---|---|---|
-| Countdown digits, birthday title | 48 px | 1.3 | 500 |
-| Phrase in a card, first phrase alone | 36 px | 1.6 | 600 |
-| Narration | 24 px | 1.5 | 500 |
-| Handwritten lines | 28 px | 1.4 | handwriting |
-| Romanisation, buttons | 16 px | 1.4 | 500 |
-| Language and place, counters | 14 px | 1.4 | 500 |
+| Countdown digits, birthday title | 60 px | 1.3 | 500 |
+| Phrase in a card, first phrase alone | 44 px | 1.6 | 600 |
+| Narration | 30 px | 1.5 | 500 |
+| Handwritten lines | 34 px | 1.4 | handwriting |
+| Romanisation, buttons | 18 px | 1.4 | 500 |
+| Language and place, counters | 16 px | 1.4 | 500 |
 
 - Urdu needs a line height of at least 2.2, and Indian scripts at least 1.6.
-- Nothing readable is smaller than 14 px. The phrases in her face are texture until touched.
+- Nothing readable is smaller than 16 px. The phrases in her face are texture until touched.
 
 ## 4. Formatting rules
 
@@ -75,39 +75,38 @@ Dawn, at the end only: `#2e2a6b` → `#e0527f` → `#ffd3a1`. Text over the brig
 
 ## 6. Layout
 
-The picture takes the top two thirds while a line is showing. Words sit in the lower third, always in the same seat, centred, over a soft dark fade when particles are behind them. Corners hold the only controls: Back top left, Sound top right, Skip bottom right. Her own actions are done on objects (the star, the ribbon, the candles), not on buttons.
+A wide screen, so words sit **beside** the face and never take height from it. Scenes without a face are centred, with the line underneath. Corners hold the only controls: Back top left, Sound top right, Skip bottom right. Her own actions are done on objects (the star, the ribbon, the candles), not on buttons.
 
 ```
- cities               play                     sky
-+----------------+   +----------------+       +----------------+
-| Back     Sound |   | Back     Sound |       | ·  · ✦ ·    ·  |
-|          ✦ hers|   |                |       |   ·  face  ·   |
-|       __/      |   |   her face,    |       | ✦ ·  as    · ✦ |
-|    ✈_/         |   |   made of      |       |   · stars  ·   |
-|  ✦ mine        |   |   words        |       |      .  .   .  |
-|                |   |                |       | Happy birthday,|
-| On 23 April    |   | Touch it. Hold |       |    Manduuu.    |
-| 2005, …   Skip |   | still to read. |       | 253 days of us.|
-+----------------+   +----------------+       +----------------+
+ cities                               play
++--------------------------------+   +--------------------------------+
+| Back                     Sound |   | Back                     Sound |
+|                      ✦ hers    |   |      her face,                 |
+|                 ___/           |   |      made of       Move        |
+|           ✈ ___/               |   |      words,        through it. |
+|      ✦ mine                    |   |      90% tall      Rest to     |
+|                                |   |                    read.       |
+|    On 23 April 2005, …    Skip |   |                           Skip |
++--------------------------------+   +--------------------------------+
 ```
 
 **Phrase card**, floating beside the lifted phrase and never covering her eyes:
 
 ```
-   मैं तुमसे प्यार करता हूँ          36 px, its own script
-   main tumse pyaar karta hoon     16 px
-   Hindi, India                    14 px
+   मैं तुमसे प्यार करता हूँ          44 px, its own script
+   main tumse pyaar karta hoon     18 px
+   Hindi, India                    16 px
 ```
 
-**Face note:** a thin gold thread runs from the eye, smile, glasses or hair to my handwritten line in the lower third, so the note visibly belongs to that spot.
+**Face note:** a thin gold thread runs from the eye, smile, glasses or hair to my handwritten line in the right column, so the note visibly belongs to that spot.
 
-**Birthday message:** the one left-aligned block, like a letter, at most 32 characters a row on a phone, with my name at the bottom right.
+**Birthday message:** a left-aligned block in the right column, like a letter, at most 38 characters a row, with my name at the bottom right.
 
 **Postmark:** a round stamp with "Prayagraj" above, "Gorakhpur" below and the date across the middle.
 
 ## 7. How words move
 
-- Narration fades in over 600 ms, stays at least 2 s plus 60 ms per character, and fades out over 400 ms. She can tap to move on sooner.
+- Narration fades in over 600 ms, stays at least 2 s plus 60 ms per character, and fades out over 400 ms. She can click to move on sooner.
 - Handwriting is drawn at the speed I wrote it.
 - Whole lines and whole phrases move. Letters never fly separately.
 - With reduced motion, lines simply fade.

@@ -16,7 +16,7 @@ Plan sections 2.2 and 2.3.
 7. Sleeping-star hints, the bet line, the last ten seconds.
 8. Blink and smile. Remove at once if it looks odd.
 9. Save the portrait as a PNG ("Oh, now you want the photo?"), and a print script at 3000 × 3750.
-10. Hug voucher, phone tilt.
+10. Hug voucher.
 11. Stretch items only if everything above is solid.
 
 ## For each feature

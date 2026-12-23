@@ -15,13 +15,13 @@ The full journey, start to finish.
 3. Her star, its own mesh drawn on top, with a path through every shape.
 4. `cities`: one star over Gorakhpur and its line, then Prayagraj, the meeting point, the plane, the postmark. Draw the map points from real coordinates, with no map behind them.
 5. `words`: first phrase alone for 3 s (Bhojpuri if verified, otherwise Hindi), then an accelerating rain, then the gift box with its tag and ribbon pull.
-6. `wish`: burst into a cake with 22 candles, "close your eyes", blow detection, tap fallback.
+6. `wish`: burst into a cake with 22 candles, "close your eyes", blow detection, click fallback.
 7. `reveal`: sparks, one second of darkness and silence, the face, the handwritten line.
 8. `sky`: pull back, one star for every day, the empty sky beyond, voice note, love note, then `lookup`.
 9. `countdown`: the sleeping star, and the `preview` switch.
 
 ## Shapes
-Box, cake and heart are drawn by original code as point outlines with fills. Each must be recognisable with 1,500 particles on a phone. Flames are a separate small effect, not phrases.
+Box, cake and heart are drawn by original code as point outlines with fills. Each must be recognisable with 3,000 particles. Flames are a separate small effect, not phrases.
 
 ## Check
 - Play through with a fake microphone (Chromium's `--use-file-for-fake-audio-capture`), with the mic refused, and with reduced motion.
@@ -33,4 +33,4 @@ Box, cake and heart are drawn by original code as point outlines with fills. Eac
 Copy edits, handwriting, voice note, years known, ribbon colour.
 
 ## Done when
-It plays through on a real phone with and without the mic.
+It plays through on my laptop with and without the mic.
