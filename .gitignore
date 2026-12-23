@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Stardust: local tools, downloaded models and raw private files
+scripts/stardust/.venv
+scripts/stardust/models
+__pycache__
+private/
