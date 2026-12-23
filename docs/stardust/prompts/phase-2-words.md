@@ -17,13 +17,13 @@ Correct phrases that render correctly on any device.
    - Sources are the complete `.ttf` files in `scripts/stardust/node_modules/@expo-google-fonts/`. **Do not use split web-font packages**: accents then fail to position (seen with Yoruba and Dhivehi).
    - Subset each font to the characters of its phrases and language names **plus their Unicode NFD parts**. Without the parts, Kannada and Tulu vowel signs overlap even though no glyph is missing.
    - Keep all layout features. Write `woff2` into `public/stardust/fonts/` with the OFL licence.
-   - Subset Baloo 2 (500 and 600) and Kalam (400) to the **whole Latin and Devanagari ranges** and punctuation, so later edits never show boxes.
+   - Subset Playpen Sans Deva (500 only) to the **whole Latin and Devanagari ranges** and punctuation, so later edits never show boxes.
    - Give every phrase a `lang` code.
 5. Write `scripts/stardust/check-fonts.py` (every character has a glyph) and `check-render.cjs` (draw each phrase with the full font and the subset in Chromium, compare the pixels, fail above 20 differing pixels). Run both at the weight the atlas uses.
 6. Render a contact sheet and show it to me.
 
 ## Known from a trial run
-90 phrases, 29 fonts, about 163 KB of subsets at Regular weight, and no pixel differences. SemiBold exists for all of them but has not been tested. Baloo 2 is about 87 KB per weight.
+90 phrases, 29 fonts, about 163 KB of subsets at Regular weight, and no pixel differences. SemiBold exists for all of them but has not been tested. Playpen Sans Deva 500 is about 215 KB, so keep to one weight to stay under the 1 MB page budget.
 
 ## Watch out for
 - A contact sheet cannot prove spelling, and a glyph check cannot prove shaping. Run all the checks.

@@ -10,24 +10,19 @@ How the page looks and reads. The [spec](spec.md) covers how it works.
 
 | Voice | Font | Used for |
 |---|---|---|
-| The sky | **Baloo 2**, Medium 500 and SemiBold 600 | Narration, buttons, phrase cards, countdown |
+| The sky | **Playpen Sans Deva**, Medium 500 only (chosen by me) | Narration, titles, buttons, phrase cards, countdown |
 | Me | **My captured handwriting** | Gift tag, "I made a wish too", face notes, birthday message |
-| Stand-in for me | **Kalam** 400 | Only until my handwriting is captured, or if a line is missing |
 | Her face | **Noto** families, SemiBold | The phrases, each in its own script |
 
-Why Baloo 2: it is rounded and warm, its Latin and Devanagari were drawn to sit together, and a Latin plus Devanagari subset is about 87 KB per weight.
+Playpen is rounded and hand-drawn, stays readable in both Latin and Devanagari, and rendered the same after subsetting in a trial. A Latin plus Devanagari subset is about 215 KB, so only one weight is used and size alone makes the hierarchy. If a handwritten line is missing, it shows in Playpen.
 
-| Also rendered | Why not chosen |
-|---|---|
-| Fredoka (main site's font) | No Devanagari, so Hindi falls back to whatever the device has |
-| Gotu | Graceful but thin over particles, and one weight only |
-| Tiro Devanagari Hindi | Bookish. A good choice if the page should feel like a letter instead |
+**Keeping my handwriting distinct.** Playpen also looks hand-drawn, so my own lines are always star gold, a size larger, left-aligned where there is more than one row, and drawn on stroke by stroke.
 
-To compare again, render the four `copy.md` lines on the night colour in each candidate, side by side.
+Also compared: Baloo 2, Gotu, Tiro Devanagari Hindi, Tillana, Amita, Laila, Modak with Poppins, and Poppins alone. Fredoka, the main site's font, has no Devanagari.
 
 ### Rules for fonts
 
-- Interface and handwriting stand-in fonts keep the **whole Latin and Devanagari ranges**, so a line I add later never shows a box.
+- Playpen keeps the **whole Latin and Devanagari ranges**, so a line I add later never shows a box.
 - Phrase fonts are subset to the phrases used.
 - Set `lang` on every phrase (`hi`, `ur`, `zh-Hans`, `ja`), so shared characters get the right shape.
 - Load with `document.fonts.load()` before the first scene, with a soft star shimmer while waiting.
@@ -38,7 +33,7 @@ Sizes are for a 390 px phone. On a laptop, multiply by about 1.25 with `clamp()`
 
 | Role | Size | Line height | Weight |
 |---|---|---|---|
-| Countdown digits, birthday title | 48 px | 1.2 | 600 |
+| Countdown digits, birthday title | 48 px | 1.3 | 500 |
 | Phrase in a card, first phrase alone | 36 px | 1.6 | 600 |
 | Narration | 24 px | 1.5 | 500 |
 | Handwritten lines | 28 px | 1.4 | handwriting |
@@ -50,7 +45,7 @@ Sizes are for a 390 px phone. On a laptop, multiply by about 1.25 with `clamp()`
 
 ## 4. Formatting rules
 
-- One line of thought on screen at a time, at most two rows of about 28 characters.
+- One line of thought on screen at a time, at most two rows of about 28 characters. Use `text-wrap: balance`, so a single word is never left alone on the second row.
 - Sentence case. No all capitals.
 - No small label above a heading, no "A · B · C" strings, no arrows on buttons.
 - Never colour or bold one word to stress it. The pause does that.
@@ -123,7 +118,7 @@ The picture takes the top two thirds. Words sit in the lower third, always in th
 |---|---|---|
 | [Written in the Stars](https://www.awwwards.com/sites/written-in-the-stars): a love story in chapters, tracing how two people met | The path between two places, a sky with meaning | Its midnight blue and gold leaf, which is the usual answer |
 | [Sternenhimmel der Menschheit](https://www.informationisbeautifulawards.com/showcase/5688-sternenhimmel-der-menschheit): what different cultures see in the sky | Many cultures under one sky, like the many languages | The reference-book layout |
-| [Kalam](https://fonts.google.com/specimen/Kalam) and Devanagari [pairing notes](https://madegooddesigns.com/?p=192324) | Scripts designed together | Decorative display faces |
+| Devanagari [pairing notes](https://madegooddesigns.com/?p=192324) | Scripts designed together | Decorative display faces |
 | [Legibility over dark backgrounds](https://creativemarket.com/blog/typography-tricks-readability) | Off-white text, a soft shadow or fade behind it | Pure white on pure black |
 
 These are from search summaries, not a visit to each site.
