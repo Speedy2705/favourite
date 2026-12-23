@@ -55,7 +55,7 @@ A different world from the current scrapbook page: deep indigo night, soft glows
 |---|---|---|
 | 0. Shh, not yet | Before her birthday only: a sleeping star and a countdown. Tapping it gets "no peeking!" and it rolls over. | Waits, or pokes it |
 | 1. Two cities | A star lights over Prayagraj and another over Gorakhpur, where each of you began. A tiny paper plane of stars flies from mine to hers and drops a star named Manduuu. | Taps the star (this also unlocks sound) |
-| 2. Every way I know to say it | Phrases drift in from all sides, one readable at first (Hindi), then dozens, then all. They fold into a wrapped gift box that wiggles shyly. | Pulls the ribbon |
+| 2. Every way I know to say it | Phrases drift in from all sides, one readable at first (Bhojpuri once verified, otherwise Hindi), then dozens, then all. They fold into a wrapped gift box that wiggles shyly. | Pulls the ribbon |
 | 3. Make a wish | The box bursts and settles into a cake with candles. | Blows into the mic, or taps each candle |
 | 4. What I wished for | Flames become rising sparks. Dark for one quiet second. Then the phrases fly in and form her face. | Watches |
 | 5. Play with me | The portrait is alive and hers to play with. | Moves, taps, holds |
@@ -254,6 +254,7 @@ src/stardust/
   engine/              Three.js scene, shaders, phrase atlas, shapes, picking
   scenes/              countdown, delivery, gift, cake, portrait, finale
   interactions/        pointer, tilt, blow detection, audio
+  capture/             private page that records my handwriting (development only)
   data/phrases.json    verified phrases
   content.ts           every word you write, in one place
   stardust.css
@@ -342,20 +343,23 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 1. Add the `#stardust` route, hero button and back button.
 2. Add depth tilt, fly-in, scatter and return.
 3. Add reading a phrase, and the face-area notes.
-4. Add phone particle counts and automatic quality.
-5. Add the still version.
+4. Add the eyes-last reveal and "They always come back. So will I."
+5. Add phone particle counts and automatic quality.
+6. Add the still version.
 
 **Done when:** this page alone would already be a good gift. This is the safe point to deploy.
 
 ### Phase 4: The story
 
-1. Scene flow with skip and replay.
-2. Paper plane delivery.
-3. Phrase cloud, gift box, ribbon pull.
-4. Cake and candles with blow detection.
-5. "I made a wish too" reveal.
-6. Finale: constellation, voice note, write back.
-7. Countdown gate (00:00, 23 April 2027, India time) with a private preview switch for me.
+1. Scene flow with skip and replay, including the silences before big moments.
+2. The handwriting capture page, so I can write my lines.
+3. Her star, carried through every scene.
+4. Paper plane delivery, starting with the single star over Gorakhpur.
+5. Phrase cloud (first phrase alone), gift box, ribbon pull.
+6. Cake and candles with blow detection: "close your eyes", then flames that lean with her breath.
+7. "I made a wish too" reveal.
+8. Finale: constellation, the empty sky, voice note, write back, and the quiet "I'm right here" screen.
+9. Countdown gate (00:00, 23 April 2027, India time) with a private preview switch for me.
 
 **Done when:** it plays through on a phone with the mic, without the mic, and with reduced motion.
 
@@ -371,7 +375,8 @@ Hold to hug, hidden finds, the Polish ideas in section 2.3, sound, keep-a-copy, 
 2. Playwright screenshots at phone and desktop sizes, with reduced motion, mic refused and WebGL off.
 3. Check the countdown on both sides of midnight and in another timezone.
 4. Confirm the main page is unchanged and its bundle has no Three.js.
-5. **I test on the real devices** it will be shown on, including her phone if she will use it. Automated tests cannot stand in for this.
+5. Send a test note through the write-back form. FormSubmit must be activated first (see `README.md`).
+6. **I test on the real devices** it will be shown on, including her phone if she will use it. Automated tests cannot stand in for this.
 
 **Done when:** a full run on a real phone has no rough edges.
 
