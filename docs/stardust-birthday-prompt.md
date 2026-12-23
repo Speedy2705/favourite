@@ -4,11 +4,25 @@ This is the plan for a new `#stardust` page, written so it can be handed to Clau
 
 **Status: planning only. Write no code until the owner says so.**
 
+### Decided
+
+| Topic | Answer |
+|---|---|
+| The day | Friday 23 April 2027, turning 22. Unlocks at 00:00 India time |
+| Where we will be | Same city, so the page is shown with me there |
+| Her browser | Chrome |
+| Hosting | Localhost only for now |
+| Translations | A man speaking to a woman |
+| Name on the page | Manduuu |
+| The plane | From Prayagraj (my birthplace) to Gorakhpur (hers) |
+
+Still to come from me: the photo, face notes, birthday message, inside jokes, voice note and song.
+
 ---
 
 ## 0. The prompt
 
-> You are a senior creative front-end engineer building a birthday gift for someone you love deeply, who is long-distance. Work in `Speedy2705/favourite` (Maritreye: React, TypeScript, Vite, Framer Motion, react-scroll). Read `CLAUDE.md` and this document first. Build one phase at a time. At the end of each phase, show screenshots, say what is and is not verified, and wait for approval. She should smile within the first ten seconds and feel that this could only have been made for her.
+> You are a senior creative front-end engineer building a birthday gift for someone you love deeply, who is long-distance for most of the year but will be beside you on her birthday. Work in `Speedy2705/favourite` (Maritreye: React, TypeScript, Vite, Framer Motion, react-scroll). Read `CLAUDE.md` and this document first. Build one phase at a time. At the end of each phase, show screenshots, say what is and is not verified, and wait for approval. She should smile within the first ten seconds and feel that this could only have been made for her.
 
 ### Rules for every phase
 
@@ -40,12 +54,13 @@ A different world from the current scrapbook page: deep indigo night, soft glows
 | Scene | What she sees | What she does |
 |---|---|---|
 | 0. Shh, not yet | Before her birthday only: a sleeping star and a countdown. Tapping it gets "no peeking!" and it rolls over. | Waits, or pokes it |
-| 1. A delivery for you | A tiny paper plane of stars crosses a dotted line from your city to hers and drops a star with her nickname on it. "Headphones on?" | Taps the star (this also unlocks sound) |
+| 1. Two cities | A star lights over Prayagraj and another over Gorakhpur, where each of you began. A tiny paper plane of stars flies from mine to hers and drops a star named Manduuu. | Taps the star (this also unlocks sound) |
 | 2. Every way I know to say it | Phrases drift in from all sides, one readable at first (Hindi), then dozens, then all. They fold into a wrapped gift box that wiggles shyly. | Pulls the ribbon |
 | 3. Make a wish | The box bursts and settles into a cake with candles. | Blows into the mic, or taps each candle |
 | 4. What I wished for | Flames become rising sparks. Dark for one quiet second. Then the phrases fly in and form her face. | Watches |
 | 5. Play with me | The portrait is alive and hers to play with. | Moves, taps, holds |
 | 6. Happy birthday | The camera pulls back. Her portrait is one constellation in a sky with one star for every day of the two of you. Your voice note, your words. | Replays, keeps a copy, writes back |
+| 7. Look up | "Now put the phone down. I'm right here." | Gets the hug |
 
 Scenes 1 to 4 should take under 90 seconds. A quiet "skip" is always there, and later visits offer "go straight to the portrait".
 
@@ -74,17 +89,17 @@ Tiers: **Core** must ship. **Polish** ships if core is solid. **Stretch** only i
 
 | Idea | Tier | How |
 |---|---|---|
+| "I'm right here" ending | Core | The last screen goes quiet and hands the moment to the two of you. |
 | Gift box, cake, heart, constellation | Core: box and cake. Polish: the rest | Each shape is just a list of target positions and colours for the same phrases, drawn by original code. |
 | Blow out the candles | Core | Web Audio level of low frequencies, with a short calibration for room noise. A "tap the candles" button is always visible. |
 | Touch her eyes, smile, glasses or hair for a note from you | Core | Landmark regions act as tap targets. You write one line for each. This is the most personal feature here. |
 | Your voice | Core if you record it | A short voice note in scene 6, with the words written out too. It will matter more to her than any effect. |
 | Hold to hug | Polish | Holding gathers the phrases into a beating heart. A short vibration where the phone supports it (not iPhone Safari). |
 | Find the hidden ones | Polish | A small counter, "7 ways found". Rare special particles (her nickname, an inside joke, 🤟) each open a tiny secret. Never required. |
-| A star for every day of us | Polish | Reuse `content.counter.startDate` to draw exactly that many stars. |
+| A star for every day of us | Polish | Reuse `content.counter.startDate` to draw exactly that many stars (253 on her birthday). |
 | Keep it | Polish | "Save my portrait" downloads a high resolution PNG from the canvas. |
 | Write back | Core | Reuse the existing love-note form. The wish stays secret unless she chooses to tell you. |
-| A hug voucher | Stretch | A little ticket, "good for one very long hug when we meet". |
-| Days until we meet | Stretch | Only if there is a real date. |
+| A hug voucher | Polish | A little ticket, "good for one very long hug, redeemable right now". |
 | Sound | Polish | Soft chimes made in code, and one original or properly licensed loop. Mute button always visible. |
 | Friends say it | Stretch | Friends record "I love you" in their mother tongue for her to tap. |
 
@@ -112,7 +127,7 @@ An entry is dropped if it cannot be verified. Fewer correct phrases beat more do
 
 - Store each entry with language, phrase, romanisation, script, font, sources, and status.
 - Require two independent sources per phrase.
-- Use the right **speaker and listener forms**. Many languages change with who is speaking and to whom (Hindi करता or करती, Arabic, Hebrew, Thai, Vietnamese). Assume a man saying it to a woman until the owner confirms.
+- Use the right **speaker and listener forms**. Many languages change with who is speaking and to whom (Hindi करता or करती, Arabic, Hebrew, Thai, Vietnamese). Here it is a man saying it to a woman.
 - Use the warm informal "you", not the formal one.
 - Ask friends to check their own languages, especially the Indian ones. Web lists disagree and an AI check is not proof.
 - Expect the most trouble with Santali, Manipuri, Konkani, Dogri, Sindhi, Bodo and Tulu. A first search found informal lists that disagree, often without the native script, and nothing for Bodo or Tulu. Find a speaker or drop the entry.
@@ -158,7 +173,15 @@ A script turns the supplied photo into ready assets, offline, so her browser run
 
 **Photo to ask for:** one front-facing close-up, head and shoulders, face at least 800 px wide, soft even light, eyes clearly visible, little glare on any glasses, plain background preferred, smiling. Send the original file, not a WhatsApp forward.
 
-### 4.3 Budgets
+### 4.3 Running it on localhost
+
+The microphone works only on `localhost` or HTTPS. A plain `http://` address on the local network will not do.
+
+- **On my laptop:** run it and show it on localhost.
+- **On her phone:** if it is Android, connect by USB and use Chrome's port forwarding, so her phone sees `localhost`.
+- **Later, if she should keep it:** a free host such as Netlify or Vercel, which also works with a private repository.
+
+### 4.4 Budgets
 
 | Item | Target |
 |---|---|
@@ -168,7 +191,7 @@ A script turns the supplied photo into ready assets, offline, so her browser run
 | Frame rate | 60 on a laptop, at least 45 on a mid-range phone |
 | Slow device | Drop background phrases first, then pixel ratio. The face keeps its detail |
 
-### 4.4 Fallbacks
+### 4.5 Fallbacks
 
 | Situation | What happens |
 |---|---|
@@ -184,13 +207,13 @@ iPhone notes: audio and microphone need a tap first. Turn echo cancellation off 
 
 ## 5. Phases
 
-### Phase 0: Decide and collect
+### Phase 0: Set up
 
-1. Answer the questions in section 7.
-2. Make the repository private, or accept that it can be seen (section 6).
-3. Pick the host and confirm the current site builds and deploys.
+1. Make the repository private, or accept that it can be seen (section 6).
+2. Confirm the current site builds and runs on localhost.
+3. Find out whether her phone is Android or iPhone.
 
-**Done when:** the date, her phone, the host and the speaker forms are known.
+**Done when:** the site runs locally and the phone is known.
 
 ### Phase 1: Prove the likeness
 
@@ -230,7 +253,7 @@ The riskiest part comes first. Phrases are wide, so a face made of them can easi
 4. Cake and candles with blow detection.
 5. "I made a wish too" reveal.
 6. Finale: constellation, voice note, write back.
-7. Countdown gate with a private preview switch for the owner.
+7. Countdown gate (00:00, 23 April 2027, India time) with a private preview switch for me.
 
 **Done when:** it plays through on a phone with the mic, without the mic, and with reduced motion.
 
@@ -246,45 +269,45 @@ Hold to hug, hidden finds, sound, keep-a-copy, phone tilt, then stretch items. A
 2. Playwright screenshots at phone and desktop sizes, with reduced motion, mic refused and WebGL off.
 3. Check the countdown on both sides of midnight and in another timezone.
 4. Confirm the main page is unchanged and its bundle has no Three.js.
-5. **The owner tests on real phones**, including one like hers, opening the link from the app you will send it through. Automated tests cannot stand in for this.
+5. **I test on the real devices** it will be shown on, including her phone if she will use it. Automated tests cannot stand in for this.
 
 **Done when:** a full run on a real phone has no rough edges.
 
 ### Phase 7: The day
 
-| When | What |
-|---|---|
-| As early as possible | Photo, face notes, voice note |
-| Three days before | Feature freeze. Bug fixes and words only |
-| One day before | Deploy, rehearse on a real phone, record a screen video as backup |
-| Midnight, her time | Send the link |
-| Idea | Courier a small card with a QR code to the page, so something real arrives too |
+There are about four months, so these are comfortable targets.
 
-If time runs short, cut in this order: stretch items, phone tilt, sound, hidden finds, hug, paper plane, gift box. **Never cut** the likeness, correct phrases, the face notes, or the phone testing.
+| By | What |
+|---|---|
+| Mid January 2027 | Phase 1, likeness proven |
+| End of February | Phases 2 and 3, a portrait that already works as a gift. Photo needed by now |
+| End of March | Phase 4, the full story. Words and voice note needed by now |
+| 16 April | Phases 5 and 6 done, then feature freeze |
+| 22 April | Full rehearsal on the device she will see it on, and record a screen video as backup |
+| 23 April, 00:00 | Show her |
+| Idea | Hand her a small card that says where the stars are waiting |
+
+If time runs short, cut in this order: stretch items, phone tilt, sound, hidden finds, hold to hug, paper plane, gift box. **Never cut** the likeness, correct phrases, the face notes, or the phone testing.
 
 ---
 
 ## 6. Risks to know
 
-- **The repository is public.** Anyone can see the photos, the letter and this plan, so she could find the surprise early. Making the repository private fixes that for the code, but the deployed site stays open to anyone with the link.
+- **The repository is public.** Anyone can see the photos, the letter and this plan, including her birth date and both birthplaces, so she could find the surprise early. Making the repository private fixes that for the code, but the deployed site stays open to anyone with the link.
 - **The countdown is a playful gate, not security.** The files can still be fetched early.
 - **Translations** can only be as good as the people who check them.
 - **iPhone behaviour** (mic, sound, tilt) cannot be verified from the development container.
 
 ---
 
-## 7. Questions for you
+## 7. Still needed from me
 
-1. What date is her birthday, and what timezone will she be in?
-2. Which phone and browser does she use?
-3. Where is the site hosted, or where should it be?
-4. Should the "I love you" forms be a man speaking to a woman?
-5. What name should the page call her, and which two cities does the plane fly between?
-6. Your words: one line each for eyes, smile, glasses and hair, a birthday message, and two or three inside jokes.
-7. Will you record a voice note?
-8. Is there a song that is yours? (It can only be used with rights to it. Humming it yourself works and is sweeter.)
-9. How old is she turning, if you want that many candles?
-10. The photo, when you are ready.
+1. Whether her phone is Android or iPhone.
+2. One line each for her eyes, smile, glasses and hair.
+3. A birthday message and two or three inside jokes.
+4. A voice note, if I record one.
+5. A song, if we have one (humming it myself avoids the rights problem).
+6. The photo.
 
 ---
 
